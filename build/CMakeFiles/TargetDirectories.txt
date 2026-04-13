@@ -1,0 +1,5 @@
+D:/STM32_project/rtos_kernel/build/CMakeFiles/kernel_core.dir
+D:/STM32_project/rtos_kernel/build/CMakeFiles/bsp.dir
+D:/STM32_project/rtos_kernel/build/CMakeFiles/stm32.dir
+D:/STM32_project/rtos_kernel/build/CMakeFiles/edit_cache.dir
+D:/STM32_project/rtos_kernel/build/CMakeFiles/rebuild_cache.dir

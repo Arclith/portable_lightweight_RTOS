@@ -1,0 +1,56 @@
+[
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/RTOS/include -ID:/STM32_project/rtos_kernel/RTOS/src -ID:/STM32_project/rtos_kernel/RTOS/mculib -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\kernel_core.dir\\RTOS\\src\\kservice.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\src\\kservice.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\src\\kservice.c",
+  "output": "CMakeFiles\\kernel_core.dir\\RTOS\\src\\kservice.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/RTOS/include -ID:/STM32_project/rtos_kernel/RTOS/src -ID:/STM32_project/rtos_kernel/RTOS/mculib -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\kernel_core.dir\\RTOS\\src\\timer.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\src\\timer.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\src\\timer.c",
+  "output": "CMakeFiles\\kernel_core.dir\\RTOS\\src\\timer.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/RTOS/include -ID:/STM32_project/rtos_kernel/RTOS/src -ID:/STM32_project/rtos_kernel/RTOS/mculib -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\kernel_core.dir\\RTOS\\src\\irq.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\src\\irq.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\src\\irq.c",
+  "output": "CMakeFiles\\kernel_core.dir\\RTOS\\src\\irq.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/RTOS/include -ID:/STM32_project/rtos_kernel/RTOS/src -ID:/STM32_project/rtos_kernel/RTOS/mculib -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\kernel_core.dir\\RTOS\\src\\thread.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\src\\thread.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\src\\thread.c",
+  "output": "CMakeFiles\\kernel_core.dir\\RTOS\\src\\thread.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/RTOS/include -ID:/STM32_project/rtos_kernel/RTOS/src -ID:/STM32_project/rtos_kernel/RTOS/mculib -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\kernel_core.dir\\RTOS\\src\\scheduler.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\src\\scheduler.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\src\\scheduler.c",
+  "output": "CMakeFiles\\kernel_core.dir\\RTOS\\src\\scheduler.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/RTOS/include -ID:/STM32_project/rtos_kernel/RTOS/src -ID:/STM32_project/rtos_kernel/RTOS/mculib -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\kernel_core.dir\\RTOS\\src\\ipc.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\src\\ipc.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\src\\ipc.c",
+  "output": "CMakeFiles\\kernel_core.dir\\RTOS\\src\\ipc.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/RTOS/include -ID:/STM32_project/rtos_kernel/RTOS/src -ID:/STM32_project/rtos_kernel/RTOS/mculib -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\kernel_core.dir\\RTOS\\mculib\\cortex-m\\cpuport.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\mculib\\cortex-m\\cpuport.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\mculib\\cortex-m\\cpuport.c",
+  "output": "CMakeFiles\\kernel_core.dir\\RTOS\\mculib\\cortex-m\\cpuport.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/STM32F1xx_HAL_Driver/Inc -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -std=gnu11 -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\bsp.dir\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\board.c.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\board.c",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\board.c",
+  "output": "CMakeFiles\\bsp.dir\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\board.c.obj"
+},
+{
+  "directory": "D:/STM32_project/rtos_kernel/build",
+  "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe -DSTM32F103xB -ID:/STM32_project/rtos_kernel/stm32f103cbt6/application -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/STM32F1xx_HAL_Driver/Inc -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include -ID:/STM32_project/rtos_kernel/stm32f103cbt6/Drivers/CMSIS/Core/Include -g -mcpu=cortex-m3 -mthumb -O2 -g -o CMakeFiles\\bsp.dir\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\startup.s.obj -c D:\\STM32_project\\rtos_kernel\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\startup.s",
+  "file": "D:\\STM32_project\\rtos_kernel\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\startup.s",
+  "output": "CMakeFiles\\bsp.dir\\RTOS\\mculib\\cortex-m\\stm32f103cbt6\\startup.s.obj"
+}
+]

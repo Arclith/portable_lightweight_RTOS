@@ -1,0 +1,31 @@
+{
+  "configurations": [
+    {
+      "name": "STM32",
+      "compilerPath": "D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe",
+      "cStandard": "c11",
+      "intelliSenseMode": "gcc-arm",
+      "includePath": [
+        "${workspaceFolder}/RTOS/include",
+        "${workspaceFolder}/RTOS/mculib",
+        "${workspaceFolder}/RTOS/src",
+        "${workspaceFolder}/stm32f103cbt6/application",
+        "${workspaceFolder}/stm32f103cbt6/Drivers/CMSIS/Include",
+        "${workspaceFolder}/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include",
+        "${workspaceFolder}/stm32f103cbt6/Drivers/STM32F1xx_HAL_Driver/Inc"
+      ],
+      "defines": [
+        "STM32F103xB"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/RTOS/include",
+          "${workspaceFolder}/RTOS/mculib",
+          "${workspaceFolder}/stm32f103cbt6"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    }
+  ],
+  "version": 4
+}

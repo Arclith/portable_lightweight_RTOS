@@ -1,0 +1,20 @@
+# ninja log v5
+203	1683	7977968686109020	CMakeFiles/kernel_core.dir/RTOS/src/timer.c.obj	b6724f88daa681ff
+212	1654	7977968685750854	CMakeFiles/kernel_core.dir/RTOS/src/thread.c.obj	6a994fcc49925eea
+226	1764	7977968686917529	CMakeFiles/kernel_core.dir/RTOS/mculib/cortex-m/cpuport.c.obj	b57fe45c8a666db9
+223	1736	7977968686641355	CMakeFiles/kernel_core.dir/RTOS/src/ipc.c.obj	bfa285ede7455ff7
+218	1792	7977968687197220	CMakeFiles/kernel_core.dir/RTOS/src/scheduler.c.obj	aef74df98de715a2
+36	177	7977144244424908	CMakeFiles/A.dir/RTOS/examples/sim_main.c.obj	a26b2c37ffa81b17
+208	1710	7977968686380406	CMakeFiles/kernel_core.dir/RTOS/src/irq.c.obj	529b84cf524b8d0
+3	1629	7977968685564438	CMakeFiles/kernel_core.dir/RTOS/src/kservice.c.obj	5923e5ecef12e779
+2	207	7977969584560063	build.ninja	deea92d3285f5785
+29	111	7977144243769615	libkernel_core.a	5f00cf5f5d4a4689
+238	1561	7977968684843383	CMakeFiles/bsp.dir/RTOS/mculib/cortex-m/stm32f103cbt6/startup.s.obj	9c04d84fa0c10b55
+46	265	7977138804539963	CMakeFiles/smoke_test.dir/RTOS/tests/test_smoke.c.obj	6e9f571986efeba1
+3	100	7977145984492110	CMakeFiles/sim_main_obj.dir/RTOS/examples/sim_main.c.obj	adfbe864f88fdf39
+10	35	7977154618651777	CMakeFiles/bsp_objs.dir/RTOS/mculib/cortex-m/stm32f103cbt6/startup.s.obj	fd85309f5d752529
+3	67	7977154618976984	CMakeFiles/bsp_objs.dir/RTOS/mculib/cortex-m/stm32f103cbt6/board.c.obj	ed00987dd298f1e3
+3	54	7977155458906569	CMakeFiles/bsp.dir/RTOS/mculib/cortex-m/stm32f103cbt6/board.c.obj	ae99947da5b0816f
+54	110	7977155459490539	libbsp.a	4e1e8797e2d3d704
+110	182	7977155460126830	D:/STM32_project/rtos_kernel/stm32f103cbt6/build/stm32.elf	42f7cc9679ae82ed
+110	182	7977155460126830	D:/STM32_project/rtos_kernel/stm32f103cbt6/build/stm32.map	42f7cc9679ae82ed

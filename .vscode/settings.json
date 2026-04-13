@@ -1,0 +1,34 @@
+{
+  "actionButtons": {
+    "defaultColor": "#90EE90",
+    "loadNpmCommands": false,
+    "reloadButton": "♻️",
+    "inheritGlobalCommands": false,
+    "commands": [
+      {
+        "cwd": "${workspaceFolder}",
+        "name": "$(package) Build stm32",
+        "color": "#90EE90",
+        "singleInstance": true,
+        "command": "cmake --build build --target stm32"
+      },
+      {
+        "cwd": "${workspaceFolder}",
+        "name": "$(trash) Delete build",
+        "color": "#90EE90",
+        "singleInstance": true,
+        "command": "Remove-Item -Recurse -Force \"${workspaceFolder}/build\""
+      }
+    ]
+  },
+  "cmake.generator": "Ninja",
+  "cmake.configureOnOpen": false,
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.configureSettings": {
+    "CMAKE_TOOLCHAIN_FILE": "${workspaceFolder}/cmake/toolchains/arm-none-eabi-gcc.cmake",
+    "CMAKE_MAKE_PROGRAM": "D:/STM32CubeCLT_1.19.0/Ninja/bin/ninja.exe",
+    "ARM_GCC_ROOT": "D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin",
+    "CMAKE_BUILD_TYPE": "Debug",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": true
+  }
+}
