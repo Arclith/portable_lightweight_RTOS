@@ -12,7 +12,8 @@
         "${workspaceFolder}/stm32f103cbt6/application",
         "${workspaceFolder}/stm32f103cbt6/Drivers/CMSIS/Include",
         "${workspaceFolder}/stm32f103cbt6/Drivers/CMSIS/Device/ST/STM32F1xx/Include",
-        "${workspaceFolder}/stm32f103cbt6/Drivers/STM32F1xx_HAL_Driver/Inc"
+        "${workspaceFolder}/stm32f103cbt6/Drivers/STM32F1xx_HAL_Driver/Inc",
+        "${workspaceFolder}/stm32f103cbt6/application/drivers"
       ],
       "defines": [
         "STM32F103xB"

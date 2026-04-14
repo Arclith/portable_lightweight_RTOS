@@ -1,16 +1,17 @@
 #include "kernel.h"
 #include "stm32f1xx_hal.h"
-
+#include "LED.h"
 
 void main(void *arg)
 {
     (void)arg;
-
-    /* 配置系统时钟（如果板级初始化/bootloader 已配置过，可根据需要移除） */
-    SystemClock_Config();
-    /* 将配置逻辑移动到单独函数，避免 main 中的分支 */
-    Configure_SysTick_From_Config();
-
+    LED_Handle_t led = {
+        .GPIO_pin = GPIO_PIN_9,
+        .GPIOx = GPIOB,
+        .LED_STATE = LED_ON
+    };
+    LED_Init(&led);
+    LED_SetState(&led, LED_ON);
     while (1) {
         thread_yield();
     }

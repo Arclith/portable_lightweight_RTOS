@@ -43,21 +43,21 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "bsp::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-bsp-Debug-2206eac597ea73280b72.json",
+					"jsonFile" : "target-bsp-Debug-28b382786755b264c099.json",
 					"name" : "bsp",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "kernel_core::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-kernel_core-Debug-2accee7624e86b6efff5.json",
+					"jsonFile" : "target-kernel_core-Debug-73ce4ec1dc6e334e30dc.json",
 					"name" : "kernel_core",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "stm32::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-stm32-Debug-8cf910a67dd81aaf94d5.json",
+					"jsonFile" : "target-stm32-Debug-7e79fff75bc84271bebf.json",
 					"name" : "stm32",
 					"projectIndex" : 0
 				}

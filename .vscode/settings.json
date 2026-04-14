@@ -19,6 +19,13 @@
         "singleInstance": true,
         "command": "Remove-Item -Recurse -Force \"${workspaceFolder}/build\""
       }
+      ,
+      {
+        "cwd": "${workspaceFolder}",
+        "name": "$(flame) Flash stm32",
+        "singleInstance": true,
+        "command": "& 'D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objcopy.exe' -O ihex \"${workspaceFolder}/stm32f103cbt6/build/stm32.elf\" \"${workspaceFolder}/stm32f103cbt6/build/stm32.hex\"; & 'D:/RT-ThreadStudio/repo/Extract/Debugger_Support_Packages/STMicroelectronics/ST-LINK_Debugger/1.6.0/tools/bin/STM32_Programmer_CLI.exe' -c port=SWD -w \"${workspaceFolder}/stm32f103cbt6/build/stm32.hex\" 0x08000000 -v -rst"
+      }
     ]
   },
   "cmake.generator": "Ninja",

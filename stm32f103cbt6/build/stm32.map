@@ -2,16 +2,36 @@ Archive member included to satisfy reference by file (symbol)
 
 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
                               (Reset_Handler)
+D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+                              D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/crt0.o (main)
+D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj) (LED_Init)
+D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj) (HAL_GPIO_Init)
 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
                               D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj) (startup)
-D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
-                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj) (timer_thread_init)
 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
-                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj) (thread_create)
+                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj) (app_thread_init)
 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
-                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj) (ready_list_push)
-D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj) (ready_list_push)
+D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj) (wait_thread_insert)
+D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
                               D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj) (port_stack_init)
+D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj) (start_first_thread)
+D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj) (board_init)
+D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj) (HAL_Init)
+D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj) (HAL_NVIC_SetPriorityGrouping)
+D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj) (HAL_RCC_OscConfig)
+D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj) (APBPrescTable)
+D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+                              D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj) (irq_enter)
 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-exit.o)
                               D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/crt0.o (exit)
 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-findfp.o)
@@ -96,14 +116,32 @@ Discarded input sections
  .text          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
  .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
  .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+ .text          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
  .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
- .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
  .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
- .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
  .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
  .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
- .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
- .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .text          0x00000000       0x60 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .data          0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .bss           0x00000000        0x0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
  .text          0x00000000        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-exit.o)
  .data          0x00000000        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-exit.o)
  .bss           0x00000000        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-exit.o)
@@ -642,214 +680,352 @@ Linker script and memory map
 LOAD D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crti.o
 LOAD D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
 LOAD D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/crt0.o
-LOAD D:/STM32_project/rtos_kernel/build/libbsp.a
+START GROUP
 LOAD D:/STM32_project/rtos_kernel/build/libkernel_core.a
+LOAD D:/STM32_project/rtos_kernel/build/libbsp.a
+END GROUP
                 0x00000400                        _Min_Heap_Size = 0x400
                 0x00000400                        _Min_Stack_Size = 0x400
                 0x20005000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
 
-.isr_vector     0x08000000       0x40
+.isr_vector     0x08000000       0xec
                 0x08000000                        . = ALIGN (0x4)
  *(.isr_vector)
- .isr_vector    0x08000000       0x40 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+ .isr_vector    0x08000000       0xec D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
                 0x08000000                g_pfnVectors
-                0x08000040                        . = ALIGN (0x4)
+                0x080000ec                        . = ALIGN (0x4)
 
-.text           0x08000040      0x754
-                0x08000040                        . = ALIGN (0x4)
+.text           0x080000ec     0x1998
+                0x080000ec                        . = ALIGN (0x4)
  *(.text)
- .text          0x08000040       0x70 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
- .text          0x080000b0       0xbc D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
-                0x080000b0                lists_init
-                0x080000cc                init_kernel
-                0x080000f8                startup
-                0x0800013c                thread_count
-                0x08000148                get_current_thread
-                0x08000154                get_tick
-                0x08000160                is_in_interrupt
- .text          0x0800016c      0x100 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
-                0x0800016c                wait_thread_insert
-                0x080001bc                wait_thread_wake
-                0x08000210                systick_handler
-                0x08000230                timer_thread_entry
-                0x08000238                timer_thread_init
-                0x08000268                tick_count
- .text          0x0800026c      0x108 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
-                0x08000298                thread_create
-                0x08000314                thread_delay
-                0x08000350                thread_yield
- .text          0x08000374      0x164 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
-                0x08000374                ready_list_push
-                0x0800039c                ready_list_pop
-                0x080003dc                highest_ready_priority
-                0x0800040c                schedule
- .text          0x080004d8       0xe4 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
-                0x080004d8                port_stack_init
-                0x08000564                interrupt_disable
-                0x08000574                interrupt_enable
-                0x08000584                idle
-                0x08000588                board_init
-                0x0800058c                app_thread_init
-                0x08000590                start_first_thread
-                0x080005a8                context_switch_interrupt
-                0x080005ac                context_switch
-                0x080005b8                system_timer_init
+ .text          0x080000ec       0x70 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+ .text          0x0800015c       0xc8 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+                0x0800015c                LED_Init
+                0x080001f0                LED_SetState
+                0x080001fc                LED_ReadState
+                0x08000204                LED_Toggle
+ .text          0x08000224      0x3a0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+                0x08000224                HAL_GPIO_Init
+                0x08000434                HAL_GPIO_DeInit
+                0x08000554                HAL_GPIO_ReadPin
+                0x08000560                HAL_GPIO_WritePin
+                0x08000568                HAL_GPIO_TogglePin
+                0x0800057c                HAL_GPIO_LockPin
+                0x080005a8                HAL_GPIO_EXTI_Callback
+                0x080005ac                HAL_GPIO_EXTI_IRQHandler
+ .text          0x080005c4       0xb4 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+                0x080005c4                lists_init
+                0x080005e0                init_kernel
+                0x0800060c                startup
+                0x08000648                thread_count
+                0x08000654                get_current_thread
+                0x08000660                get_tick
+                0x0800066c                is_in_interrupt
+ .text          0x08000678      0x174 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+                0x080006a4                thread_init
+                0x08000720                app_thread_init
+                0x0800078c                thread_delay
+                0x080007c8                thread_yield
+ .text          0x080007ec      0x164 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+                0x080007ec                ready_list_push
+                0x08000814                ready_list_pop
+                0x08000854                highest_ready_priority
+                0x08000884                schedule
+ .text          0x08000950       0xc4 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+                0x08000950                wait_thread_insert
+                0x080009a0                wait_thread_wake
+                0x080009f4                systick_handler
+ .text          0x08000a14      0x110 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+                0x08000a14                port_stack_init
+                0x08000aa0                port_store_sp
+                0x08000aa8                port_load_sp
+                0x08000ab0                interrupt_disable
+                0x08000ac4                interrupt_enable
+                0x08000ad8                context_switch
+                0x08000afc                context_switch_interrupt
+                0x08000b20                soft_timer_init
+ .text          0x08000b24       0x5c D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+                0x08000b24                PendSV_Handler
+                0x08000b56                start_first_thread
+ .text          0x08000b80       0xc0 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+                0x08000b80                HAL_InitTick
+                0x08000bc0                board_init
+                0x08000c28                SysTick_Handler
+ .text          0x08000c40      0x1dc D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+                0x08000c40                HAL_MspInit
+                0x08000c44                HAL_MspDeInit
+                0x08000c48                HAL_DeInit
+                0x08000cac                HAL_Init
+                0x08000cd0                HAL_IncTick
+                0x08000ce8                HAL_GetTick
+                0x08000cf4                HAL_GetTickPrio
+                0x08000d00                HAL_SetTickFreq
+                0x08000d24                HAL_GetTickFreq
+                0x08000d30                HAL_Delay
+                0x08000d54                HAL_SuspendTick
+                0x08000d64                HAL_ResumeTick
+                0x08000d74                HAL_GetHalVersion
+                0x08000d7c                HAL_GetREVID
+                0x08000d88                HAL_GetDEVID
+                0x08000d98                HAL_GetUIDw0
+                0x08000da4                HAL_GetUIDw1
+                0x08000db0                HAL_GetUIDw2
+                0x08000dbc                HAL_DBGMCU_EnableDBGSleepMode
+                0x08000dcc                HAL_DBGMCU_DisableDBGSleepMode
+                0x08000ddc                HAL_DBGMCU_EnableDBGStopMode
+                0x08000dec                HAL_DBGMCU_DisableDBGStopMode
+                0x08000dfc                HAL_DBGMCU_EnableDBGStandbyMode
+                0x08000e0c                HAL_DBGMCU_DisableDBGStandbyMode
+ .text          0x08000e1c      0x24c D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+                0x08000e1c                HAL_NVIC_SetPriorityGrouping
+                0x08000e40                HAL_NVIC_SetPriority
+                0x08000eb8                HAL_NVIC_EnableIRQ
+                0x08000ed4                HAL_NVIC_DisableIRQ
+                0x08000ef8                HAL_NVIC_SystemReset
+                0x08000f1c                HAL_SYSTICK_Config
+                0x08000f4c                HAL_NVIC_GetPriorityGrouping
+                0x08000f5c                HAL_NVIC_GetPriority
+                0x08000fc4                HAL_NVIC_SetPendingIRQ
+                0x08000fe0                HAL_NVIC_GetPendingIRQ
+                0x08001004                HAL_NVIC_ClearPendingIRQ
+                0x08001020                HAL_NVIC_GetActive
+                0x08001044                HAL_SYSTICK_CLKSourceConfig
+                0x0800105c                HAL_SYSTICK_Callback
+                0x08001060                HAL_SYSTICK_IRQHandler
+ .text          0x08001068      0x7cc D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+                0x08001068                HAL_RCC_DeInit
+                0x08001148                HAL_RCC_OscConfig
+                0x08001524                HAL_RCC_MCOConfig
+                0x08001570                HAL_RCC_EnableCSS
+                0x0800157c                HAL_RCC_DisableCSS
+                0x08001588                HAL_RCC_GetSysClockFreq
+                0x080015d4                HAL_RCC_ClockConfig
+                0x08001714                HAL_RCC_GetHCLKFreq
+                0x08001720                HAL_RCC_GetPCLK1Freq
+                0x08001740                HAL_RCC_GetPCLK2Freq
+                0x08001760                HAL_RCC_GetOscConfig
+                0x080017d4                HAL_RCC_GetClockConfig
+                0x08001814                HAL_RCC_CSSCallback
+                0x08001818                HAL_RCC_NMI_IRQHandler
+ .text          0x08001834       0x50 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+                0x08001834                irq_enter
+                0x08001854                irq_leave
+                0x08001878                irq_nesting_level
  *(.text*)
  .text.Reset_Handler
-                0x080005bc       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
-                0x080005bc                Reset_Handler
+                0x08001884       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+                0x08001884                Reset_Handler
  .text.Default_Handler
-                0x08000600        0x2 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
-                0x08000600                DebugMon_Handler
-                0x08000600                HardFault_Handler
-                0x08000600                SysTick_Handler
-                0x08000600                PendSV_Handler
-                0x08000600                NMI_Handler
-                0x08000600                UsageFault_Handler
-                0x08000600                MemManage_Handler
-                0x08000600                SVC_Handler
-                0x08000600                BusFault_Handler
- *fill*         0x08000602        0x2 
- .text.memset   0x08000604       0x18 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
-                0x08000604                memset
+                0x080018c8        0x2 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+                0x080018c8                RTC_Alarm_IRQHandler
+                0x080018c8                EXTI2_IRQHandler
+                0x080018c8                DebugMon_Handler
+                0x080018c8                TIM1_CC_IRQHandler
+                0x080018c8                HardFault_Handler
+                0x080018c8                PVD_IRQHandler
+                0x080018c8                NMI_Handler
+                0x080018c8                EXTI3_IRQHandler
+                0x080018c8                EXTI0_IRQHandler
+                0x080018c8                I2C2_EV_IRQHandler
+                0x080018c8                UsageFault_Handler
+                0x080018c8                ADC1_2_IRQHandler
+                0x080018c8                SPI1_IRQHandler
+                0x080018c8                TAMPER_IRQHandler
+                0x080018c8                DMA1_Channel4_IRQHandler
+                0x080018c8                USART3_IRQHandler
+                0x080018c8                RTC_IRQHandler
+                0x080018c8                DMA1_Channel7_IRQHandler
+                0x080018c8                CAN1_RX1_IRQHandler
+                0x080018c8                TIM4_IRQHandler
+                0x080018c8                I2C1_EV_IRQHandler
+                0x080018c8                DMA1_Channel6_IRQHandler
+                0x080018c8                TIM3_IRQHandler
+                0x080018c8                RCC_IRQHandler
+                0x080018c8                TIM1_TRG_COM_IRQHandler
+                0x080018c8                DMA1_Channel1_IRQHandler
+                0x080018c8                EXTI15_10_IRQHandler
+                0x080018c8                EXTI9_5_IRQHandler
+                0x080018c8                SPI2_IRQHandler
+                0x080018c8                MemManage_Handler
+                0x080018c8                SVC_Handler
+                0x080018c8                DMA1_Channel5_IRQHandler
+                0x080018c8                EXTI4_IRQHandler
+                0x080018c8                USB_LP_CAN1_RX0_IRQHandler
+                0x080018c8                USB_HP_CAN1_TX_IRQHandler
+                0x080018c8                DMA1_Channel3_IRQHandler
+                0x080018c8                TIM1_UP_IRQHandler
+                0x080018c8                WWDG_IRQHandler
+                0x080018c8                TIM2_IRQHandler
+                0x080018c8                TIM1_BRK_IRQHandler
+                0x080018c8                EXTI1_IRQHandler
+                0x080018c8                USART2_IRQHandler
+                0x080018c8                I2C2_ER_IRQHandler
+                0x080018c8                DMA1_Channel2_IRQHandler
+                0x080018c8                CAN1_SCE_IRQHandler
+                0x080018c8                FLASH_IRQHandler
+                0x080018c8                BusFault_Handler
+                0x080018c8                USART1_IRQHandler
+                0x080018c8                I2C1_ER_IRQHandler
+                0x080018c8                USBWakeUp_IRQHandler
+ *fill*         0x080018ca        0x2 
+ .text.startup  0x080018cc       0x28 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+                0x080018cc                main
+ .text.memset   0x080018f4       0x18 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+                0x080018f4                memset
  .text.__retarget_lock_acquire_recursive
-                0x0800061c        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
-                0x0800061c                __retarget_lock_acquire_recursive
+                0x0800190c        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+                0x0800190c                __retarget_lock_acquire_recursive
  .text.__retarget_lock_release_recursive
-                0x08000620        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
-                0x08000620                __retarget_lock_release_recursive
+                0x08001910        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+                0x08001910                __retarget_lock_release_recursive
  .text.startup.register_fini
-                0x08000624       0x28 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
- .text.atexit   0x0800064c       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
-                0x0800064c                atexit
+                0x08001914       0x28 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .text.atexit   0x0800193c       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+                0x0800193c                atexit
  .text.__libc_fini_array
-                0x0800066c       0x44 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
-                0x0800066c                __libc_fini_array
+                0x0800195c       0x44 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+                0x0800195c                __libc_fini_array
  .text.__register_exitproc
-                0x080006b0       0xb4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
-                0x080006b0                __register_exitproc
+                0x080019a0       0xb4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+                0x080019a0                __register_exitproc
  *(.glue_7)
- .glue_7        0x08000764        0x0 linker stubs
+ .glue_7        0x08001a54        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08000764        0x0 linker stubs
+ .glue_7t       0x08001a54        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x08000764        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+ .eh_frame      0x08001a54        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
  *(.init)
- .init          0x08000764        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crti.o
-                0x08000764                _init
- .init          0x08000770        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtn.o
+ .init          0x08001a54        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crti.o
+                0x08001a54                _init
+ .init          0x08001a60        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtn.o
  *(.fini)
- .fini          0x0800077c        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crti.o
-                0x0800077c                _fini
- .fini          0x08000788        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtn.o
-                0x08000794                        . = ALIGN (0x4)
-                0x08000794                        _etext = .
+ .fini          0x08001a6c        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crti.o
+                0x08001a6c                _fini
+ .fini          0x08001a78        0xc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtn.o
+                0x08001a84                        . = ALIGN (0x4)
+                0x08001a84                        _etext = .
 
-.vfp11_veneer   0x08000794        0x0
- .vfp11_veneer  0x08000794        0x0 linker stubs
+.vfp11_veneer   0x08001a84        0x0
+ .vfp11_veneer  0x08001a84        0x0 linker stubs
 
-.v4_bx          0x08000794        0x0
- .v4_bx         0x08000794        0x0 linker stubs
+.v4_bx          0x08001a84        0x0
+ .v4_bx         0x08001a84        0x0 linker stubs
 
-.iplt           0x08000794        0x0
- .iplt          0x08000794        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+.iplt           0x08001a84        0x0
+ .iplt          0x08001a84        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
 
-.rodata         0x08000794       0x18
-                0x08000794                        . = ALIGN (0x4)
+.rodata         0x08001a84       0x4c
+                0x08001a84                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x08000794       0x10 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+ .rodata        0x08001a84        0x8 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .rodata        0x08001a8c       0x10 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+ .rodata        0x08001a9c       0x12 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ *fill*         0x08001aae        0x2 
+ .rodata        0x08001ab0       0x18 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+                0x08001ab0                AHBPrescTable
+                0x08001ac0                APBPrescTable
  *(.rodata*)
  .rodata.str1.4
-                0x080007a4        0x6 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
-                0x080007ac                        . = ALIGN (0x4)
- *fill*         0x080007aa        0x2 
+                0x08001ac8        0x5 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+                0x08001ad0                        . = ALIGN (0x4)
+ *fill*         0x08001acd        0x3 
 
-.rel.dyn        0x080007ac        0x0
- .rel.iplt      0x080007ac        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+.rel.dyn        0x08001ad0        0x0
+ .rel.iplt      0x08001ad0        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
 
-.preinit_array  0x080007ac        0x0
-                0x080007ac                        . = ALIGN (0x4)
-                0x080007ac                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08001ad0        0x0
+                0x08001ad0                        . = ALIGN (0x4)
+                0x08001ad0                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array)
-                0x080007ac                        PROVIDE (__preinit_array_end = .)
-                0x080007ac                        . = ALIGN (0x4)
+                0x08001ad0                        PROVIDE (__preinit_array_end = .)
+                0x08001ad0                        . = ALIGN (0x4)
 
-.init_array     0x080007ac        0x8
-                0x080007ac                        . = ALIGN (0x4)
-                0x080007ac                        PROVIDE (__init_array_start = .)
+.init_array     0x08001ad0        0x8
+                0x08001ad0                        . = ALIGN (0x4)
+                0x08001ad0                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  .init_array.00000
-                0x080007ac        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+                0x08001ad0        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
  *(.init_array)
- .init_array    0x080007b0        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
-                0x080007b4                        PROVIDE (__init_array_end = .)
-                0x080007b4                        . = ALIGN (0x4)
+ .init_array    0x08001ad4        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+                0x08001ad8                        PROVIDE (__init_array_end = .)
+                0x08001ad8                        . = ALIGN (0x4)
 
-.fini_array     0x080007b4        0x4
-                0x080007b4                        . = ALIGN (0x4)
-                0x080007b4                        PROVIDE (__fini_array_start = .)
+.fini_array     0x08001ad8        0x4
+                0x08001ad8                        . = ALIGN (0x4)
+                0x08001ad8                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array)
- .fini_array    0x080007b4        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
-                0x080007b8                        PROVIDE (__fini_array_end = .)
-                0x080007b8                        . = ALIGN (0x4)
-                0x080007b8                        _sidata = LOADADDR (.data)
+ .fini_array    0x08001ad8        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+                0x08001adc                        PROVIDE (__fini_array_end = .)
+                0x08001adc                        . = ALIGN (0x4)
+                0x08001adc                        _sidata = LOADADDR (.data)
 
-.data           0x20000000        0x4 load address 0x080007b8
+.data           0x20000000       0x10 load address 0x08001adc
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
+ .data          0x20000000        0x8 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+                0x20000000                uwTickFreq
+                0x20000004                uwTickPrio
+ .data          0x20000008        0x4 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+                0x20000008                SystemCoreClock
  *(.data*)
  .data.__atexit_recursive_mutex
-                0x20000000        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
-                0x20000000                __atexit_recursive_mutex
-                0x20000004                        . = ALIGN (0x4)
-                0x20000004                        _edata = .
+                0x2000000c        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+                0x2000000c                __atexit_recursive_mutex
+                0x20000010                        . = ALIGN (0x4)
+                0x20000010                        _edata = .
 
-.igot.plt       0x20000004        0x0 load address 0x080007bc
- .igot.plt      0x20000004        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+.igot.plt       0x20000010        0x0 load address 0x08001aec
+ .igot.plt      0x20000010        0x0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
 
-.bss            0x20000008      0x344 load address 0x080007bc
-                0x20000008                        . = ALIGN (0x4)
-                0x20000008                        _sbss = .
+.bss            0x20000010      0x354 load address 0x08001aec
+                0x20000010                        . = ALIGN (0x4)
+                0x20000010                        _sbss = .
  *(.bss)
- .bss           0x20000008       0x1c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
- *fill*         0x20000024        0x4 
- .bss           0x20000028       0x60 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
-                0x20000028                kernel_state
- .bss           0x20000088      0x12c D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .bss           0x20000010       0x1c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtbegin.o
+ *fill*         0x2000002c        0x4 
+ .bss           0x20000030       0x60 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+                0x20000030                kernel_state
+ .bss           0x20000090      0x12c D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+ .bss           0x200001bc        0xc D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+                0x200001c0                port_switch_from
+                0x200001c4                port_switch_to
+ .bss           0x200001c8        0x4 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+                0x200001c8                uwTick
  *(.bss*)
  .bss.__lock___atexit_recursive_mutex
-                0x200001b4        0x1 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
-                0x200001b4                __lock___atexit_recursive_mutex
- *fill*         0x200001b5        0x3 
- .bss.__atexit  0x200001b8        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
-                0x200001b8                __atexit
+                0x200001cc        0x1 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+                0x200001cc                __lock___atexit_recursive_mutex
+ *fill*         0x200001cd        0x3 
+ .bss.__atexit  0x200001d0        0x4 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+                0x200001d0                __atexit
  .bss.__atexit0
-                0x200001bc      0x190 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
-                0x200001bc                __atexit0
+                0x200001d4      0x190 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+                0x200001d4                __atexit0
  *(COMMON)
-                0x2000034c                        . = ALIGN (0x4)
-                0x2000034c                        _ebss = .
+                0x20000364                        . = ALIGN (0x4)
+                0x20000364                        _ebss = .
 
 ._user_heap_stack
-                0x2000034c      0x804 load address 0x080007bc
-                0x20000350                        . = ALIGN (0x8)
- *fill*         0x2000034c        0x4 
-                0x20000350                        PROVIDE (end = .)
+                0x20000364      0x804 load address 0x08001aec
+                0x20000368                        . = ALIGN (0x8)
+ *fill*         0x20000364        0x4 
+                0x20000368                        PROVIDE (end = .)
                 [!provide]                        PROVIDE (_end = .)
-                0x20000750                        . = (. + _Min_Heap_Size)
- *fill*         0x20000350      0x400 
-                0x20000b50                        . = (. + _Min_Stack_Size)
- *fill*         0x20000750      0x400 
-                0x20000b50                        . = ALIGN (0x8)
+                0x20000768                        . = (. + _Min_Heap_Size)
+ *fill*         0x20000368      0x400 
+                0x20000b68                        . = (. + _Min_Stack_Size)
+ *fill*         0x20000768      0x400 
+                0x20000b68                        . = ALIGN (0x8)
 
-.ARM.exidx      0x080007bc        0x0
-                0x080007bc                        . = ALIGN (0x4)
-                0x080007bc                        __exidx_start = .
+.ARM.exidx      0x08001aec        0x0
+                0x08001aec                        . = ALIGN (0x4)
+                0x08001aec                        __exidx_start = .
  *(.ARM.exidx*)
-                0x080007bc                        __exidx_end = .
-                0x080007bc                        . = ALIGN (0x4)
+                0x08001aec                        __exidx_end = .
+                0x08001aec                        . = ALIGN (0x4)
 
 /DISCARD/
  *(.note.GNU-stack)
@@ -878,37 +1054,66 @@ LOAD linker stubs
  .ARM.attributes
                 0x00000046       0x21 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
  .ARM.attributes
-                0x00000067       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+                0x00000067       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
  .ARM.attributes
-                0x00000094       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+                0x00000094       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
  .ARM.attributes
-                0x000000c1       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+                0x000000c1       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
  .ARM.attributes
-                0x000000ee       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+                0x000000ee       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
  .ARM.attributes
-                0x0000011b       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
+                0x0000011b       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
  .ARM.attributes
-                0x00000148       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+                0x00000148       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
  .ARM.attributes
-                0x00000172       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+                0x00000175       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
  .ARM.attributes
-                0x0000019c       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+                0x000001a2       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
  .ARM.attributes
-                0x000001c6       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+                0x000001cf       0x21 D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
  .ARM.attributes
-                0x000001f0       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+                0x000001f0       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
  .ARM.attributes
-                0x0000021a       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+                0x0000021d       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
  .ARM.attributes
-                0x00000244       0x1c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtn.o
+                0x0000024a       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .ARM.attributes
+                0x00000277       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .ARM.attributes
+                0x000002a4       0x2d D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .ARM.attributes
+                0x000002d1       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .ARM.attributes
+                0x000002fe       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .ARM.attributes
+                0x00000328       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .ARM.attributes
+                0x00000352       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .ARM.attributes
+                0x0000037c       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .ARM.attributes
+                0x000003a6       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .ARM.attributes
+                0x000003d0       0x2a D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+ .ARM.attributes
+                0x000003fa       0x1c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/crtn.o
 
 .comment        0x00000000       0x43
- .comment       0x00000000       0x43 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+ .comment       0x00000000       0x43 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
                                  0x44 (size before relaxing)
- .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
  .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
  .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
- .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .comment       0x00000043       0x44 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
  .comment       0x00000043       0x44 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
  .comment       0x00000043       0x44 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
  .comment       0x00000043       0x44 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
@@ -916,151 +1121,253 @@ LOAD linker stubs
  .comment       0x00000043       0x44 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
  .comment       0x00000043       0x44 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
-.debug_line     0x00000000     0x1ed8
- .debug_line    0x00000000       0x74 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
- .debug_line    0x00000074      0x45a D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
- .debug_line    0x000004ce      0x40c D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
- .debug_line    0x000008da      0x484 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
- .debug_line    0x00000d5e      0x50b D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
- .debug_line    0x00001269      0x2d5 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
- .debug_line    0x0000153e      0x176 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
- .debug_line    0x000016b4      0x19b D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
- .debug_line    0x0000184f      0x2a0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
- .debug_line    0x00001aef      0x107 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
- .debug_line    0x00001bf6      0x132 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
- .debug_line    0x00001d28      0x1b0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+.debug_line     0x00000000     0x4f7f
+ .debug_line    0x00000000       0x75 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+ .debug_line    0x00000075      0x28b D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .debug_line    0x00000300      0x36e D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .debug_line    0x0000066e      0x663 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+ .debug_line    0x00000cd1      0x45a D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+ .debug_line    0x0000112b      0x52c D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+ .debug_line    0x00001657      0x50b D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+ .debug_line    0x00001b62      0x3b1 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .debug_line    0x00001f13      0x2ed D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+ .debug_line    0x00002200       0x6d D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+ .debug_line    0x0000226d      0x452 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .debug_line    0x000026bf      0x545 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+ .debug_line    0x00002c04      0x6f1 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_line    0x000032f5      0xe11 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_line    0x00004106      0x2c3 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .debug_line    0x000043c9      0x21c D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .debug_line    0x000045e5      0x176 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_line    0x0000475b      0x19b D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_line    0x000048f6      0x2a0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_line    0x00004b96      0x107 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_line    0x00004c9d      0x132 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_line    0x00004dcf      0x1b0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
 .debug_line_str
-                0x00000000       0x6d
+                0x00000000       0xad
  .debug_line_str
-                0x00000000       0x6d D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+                0x00000000       0xad D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+                                 0x6d (size before relaxing)
+ .debug_line_str
+                0x000000ad       0x63 D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
 
-.debug_info     0x00000000     0x2d1a
- .debug_info    0x00000000       0xb4 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
- .debug_info    0x000000b4      0x6d3 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
- .debug_info    0x00000787      0x6e8 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
- .debug_info    0x00000e6f      0x626 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
- .debug_info    0x00001495      0x9e2 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
- .debug_info    0x00001e77      0x45e D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
- .debug_info    0x000022d5       0xe0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
- .debug_info    0x000023b5      0x218 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
- .debug_info    0x000025cd      0x2d9 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
- .debug_info    0x000028a6      0x11e D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
- .debug_info    0x000029c4       0xf7 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
- .debug_info    0x00002abb      0x25f D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+.debug_info     0x00000000     0x6556
+ .debug_info    0x00000000      0x2e3 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+ .debug_info    0x000002e3      0x229 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .debug_info    0x0000050c      0x4a0 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .debug_info    0x000009ac      0x608 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+ .debug_info    0x00000fb4      0x6ac D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+ .debug_info    0x00001660      0x79d D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+ .debug_info    0x00001dfd      0x9ec D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+ .debug_info    0x000027e9      0x5d6 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .debug_info    0x00002dbf      0x3e2 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+ .debug_info    0x000031a1       0x3c D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+ .debug_info    0x000031dd      0x51c D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .debug_info    0x000036f9      0x7d8 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+ .debug_info    0x00003ed1      0xcfe D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_info    0x00004bcf      0x9eb D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_info    0x000055ba      0x226 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .debug_info    0x000057e0      0x331 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .debug_info    0x00005b11       0xe0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_info    0x00005bf1      0x218 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_info    0x00005e09      0x2d9 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_info    0x000060e2      0x11e D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_info    0x00006200       0xf7 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_info    0x000062f7      0x25f D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
-.debug_abbrev   0x00000000     0x13fd
+.debug_abbrev   0x00000000     0x26ce
  .debug_abbrev  0x00000000       0x26 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
- .debug_abbrev  0x00000026      0x285 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
- .debug_abbrev  0x000002ab      0x2ce D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
- .debug_abbrev  0x00000579      0x28e D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
- .debug_abbrev  0x00000807      0x303 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
- .debug_abbrev  0x00000b0a      0x232 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
- .debug_abbrev  0x00000d3c       0x9e D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
- .debug_abbrev  0x00000dda      0x115 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
- .debug_abbrev  0x00000eef      0x1fe D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
- .debug_abbrev  0x000010ed       0xbe D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
- .debug_abbrev  0x000011ab       0xc9 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
- .debug_abbrev  0x00001274      0x189 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+ .debug_abbrev  0x00000026      0x15e D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .debug_abbrev  0x00000184      0x24b D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .debug_abbrev  0x000003cf      0x208 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+ .debug_abbrev  0x000005d7      0x26d D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+ .debug_abbrev  0x00000844      0x2b1 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+ .debug_abbrev  0x00000af5      0x303 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+ .debug_abbrev  0x00000df8      0x262 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .debug_abbrev  0x0000105a      0x1ff D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+ .debug_abbrev  0x00001259       0x28 D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+ .debug_abbrev  0x00001281      0x213 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .debug_abbrev  0x00001494      0x270 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+ .debug_abbrev  0x00001704      0x361 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_abbrev  0x00001a65      0x2f0 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_abbrev  0x00001d55      0x143 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .debug_abbrev  0x00001e98      0x175 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .debug_abbrev  0x0000200d       0x9e D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_abbrev  0x000020ab      0x115 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_abbrev  0x000021c0      0x1fe D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_abbrev  0x000023be       0xbe D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_abbrev  0x0000247c       0xc9 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_abbrev  0x00002545      0x189 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
-.debug_aranges  0x00000000      0x1d8
+.debug_aranges  0x00000000      0x318
  .debug_aranges
                 0x00000000       0x28 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
  .debug_aranges
-                0x00000028       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+                0x00000028       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
  .debug_aranges
-                0x00000048       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+                0x00000048       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
  .debug_aranges
-                0x00000068       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+                0x00000068       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
  .debug_aranges
-                0x00000088       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+                0x00000088       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
  .debug_aranges
-                0x000000a8       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
+                0x000000a8       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
  .debug_aranges
-                0x000000c8       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+                0x000000c8       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
  .debug_aranges
-                0x000000e8       0x68 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+                0x000000e8       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
  .debug_aranges
-                0x00000150       0x28 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+                0x00000108       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
  .debug_aranges
-                0x00000178       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+                0x00000128       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
  .debug_aranges
-                0x00000198       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+                0x00000148       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
  .debug_aranges
-                0x000001b8       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+                0x00000168       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+ .debug_aranges
+                0x00000188       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_aranges
+                0x000001a8       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_aranges
+                0x000001c8       0x20 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .debug_aranges
+                0x000001e8       0x20 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .debug_aranges
+                0x00000208       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_aranges
+                0x00000228       0x68 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_aranges
+                0x00000290       0x28 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_aranges
+                0x000002b8       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_aranges
+                0x000002d8       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_aranges
+                0x000002f8       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
-.debug_str      0x00000000      0xd92
- .debug_str     0x00000000      0xd92 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
-                                0x129 (size before relaxing)
- .debug_str     0x00000d92      0x3ea D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
- .debug_str     0x00000d92      0x42e D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
- .debug_str     0x00000d92      0x3ed D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
- .debug_str     0x00000d92      0x495 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
- .debug_str     0x00000d92      0x3f4 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
- .debug_str     0x00000d92      0x1ef D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
- .debug_str     0x00000d92      0x386 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
- .debug_str     0x00000d92      0x32c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
- .debug_str     0x00000d92      0x22c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
- .debug_str     0x00000d92      0x226 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
- .debug_str     0x00000d92      0x303 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+.debug_str      0x00000000     0x238c
+ .debug_str     0x00000000     0x238c D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
+                                0x472 (size before relaxing)
+ .debug_str     0x0000238c      0x218 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .debug_str     0x0000238c      0x2e8 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .debug_str     0x0000238c      0x3d5 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+ .debug_str     0x0000238c      0x3c6 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+ .debug_str     0x0000238c      0x417 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+ .debug_str     0x0000238c      0x495 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+ .debug_str     0x0000238c      0x3d0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .debug_str     0x0000238c      0x342 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+ .debug_str     0x0000238c       0x93 D:/STM32_project/rtos_kernel/build/libbsp.a(context_gcc.s.obj)
+ .debug_str     0x0000238c      0x697 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .debug_str     0x0000238c      0x803 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+ .debug_str     0x0000238c      0x8a8 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_str     0x0000238c      0x600 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_str     0x0000238c      0x247 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .debug_str     0x0000238c      0x33f D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .debug_str     0x0000238c      0x1ef D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_str     0x0000238c      0x386 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_str     0x0000238c      0x32c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_str     0x0000238c      0x22c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_str     0x0000238c      0x226 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_str     0x0000238c      0x303 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
 .debug_rnglists
-                0x00000000      0x1c5
+                0x00000000      0x334
  .debug_rnglists
                 0x00000000       0x19 D:/STM32_project/rtos_kernel/build/libbsp.a(startup.s.obj)
  .debug_rnglists
-                0x00000019       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+                0x00000019       0x13 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
  .debug_rnglists
-                0x00000046       0x39 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+                0x0000002c       0x17 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
  .debug_rnglists
-                0x0000007f       0x7a D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+                0x00000043       0x1a D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
  .debug_rnglists
-                0x000000f9       0x13 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+                0x0000005d       0x54 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
  .debug_rnglists
-                0x0000010c       0x49 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+                0x000000b1       0x7a D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
  .debug_rnglists
-                0x00000155       0x36 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+                0x0000012b       0x2d D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
  .debug_rnglists
-                0x0000018b       0x13 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+                0x00000158       0x17 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
  .debug_rnglists
-                0x0000019e       0x13 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+                0x0000016f       0x1e D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
  .debug_rnglists
-                0x000001b1       0x14 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+                0x0000018d       0x7a D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_rnglists
+                0x00000207       0x61 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_rnglists
+                0x00000268       0x13 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_rnglists
+                0x0000027b       0x49 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_rnglists
+                0x000002c4       0x36 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_rnglists
+                0x000002fa       0x13 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_rnglists
+                0x0000030d       0x13 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_rnglists
+                0x00000320       0x14 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
 .debug_loclists
-                0x00000000      0xa94
+                0x00000000     0x1953
  .debug_loclists
-                0x00000000       0xa5 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+                0x00000000       0x29 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
  .debug_loclists
-                0x000000a5       0xe2 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+                0x00000029       0xc5 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
  .debug_loclists
-                0x00000187      0x17b D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+                0x000000ee      0x307 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
  .debug_loclists
-                0x00000302      0x3ae D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+                0x000003f5       0xa5 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
  .debug_loclists
-                0x000006b0      0x146 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
+                0x0000049a      0x1da D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
  .debug_loclists
-                0x000007f6       0x3b D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+                0x00000674      0x3ae D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
  .debug_loclists
-                0x00000831       0x29 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+                0x00000a22       0xc6 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
  .debug_loclists
-                0x0000085a       0xcc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+                0x00000ae8      0x119 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
  .debug_loclists
-                0x00000926       0x30 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+                0x00000c01       0x30 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
  .debug_loclists
-                0x00000956       0x3b D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+                0x00000c31       0xe5 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
  .debug_loclists
-                0x00000991      0x103 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+                0x00000d16      0x557 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_loclists
+                0x0000126d      0x3b8 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_loclists
+                0x00001625       0x90 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .debug_loclists
+                0x000016b5       0x3b D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_loclists
+                0x000016f0       0x29 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_loclists
+                0x00001719       0xcc D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_loclists
+                0x000017e5       0x30 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_loclists
+                0x00001815       0x3b D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_loclists
+                0x00001850      0x103 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
 
-.debug_frame    0x00000000      0x528
- .debug_frame   0x00000000       0x94 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
- .debug_frame   0x00000094       0xc4 D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
- .debug_frame   0x00000158       0x94 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
- .debug_frame   0x000001ec       0x98 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
- .debug_frame   0x00000284       0xd0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(cpuport.c.obj)
- .debug_frame   0x00000354       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
- .debug_frame   0x00000374       0xb0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
- .debug_frame   0x00000424       0x64 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
- .debug_frame   0x00000488       0x2c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
- .debug_frame   0x000004b4       0x38 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
- .debug_frame   0x000004ec       0x3c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)
+.debug_frame    0x00000000      0xbd8
+ .debug_frame   0x00000000       0x28 D:/STM32_project/rtos_kernel/build/libbsp.a(main_thread.c.obj)
+ .debug_frame   0x00000028       0x70 D:/STM32_project/rtos_kernel/build/libbsp.a(LED.c.obj)
+ .debug_frame   0x00000098       0xec D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_gpio.c.obj)
+ .debug_frame   0x00000184       0x94 D:/STM32_project/rtos_kernel/build/libkernel_core.a(kservice.c.obj)
+ .debug_frame   0x00000218       0xb0 D:/STM32_project/rtos_kernel/build/libkernel_core.a(thread.c.obj)
+ .debug_frame   0x000002c8       0x98 D:/STM32_project/rtos_kernel/build/libkernel_core.a(scheduler.c.obj)
+ .debug_frame   0x00000360       0x7c D:/STM32_project/rtos_kernel/build/libkernel_core.a(timer.c.obj)
+ .debug_frame   0x000003dc       0xb8 D:/STM32_project/rtos_kernel/build/libbsp.a(cpuport.c.obj)
+ .debug_frame   0x00000494       0x70 D:/STM32_project/rtos_kernel/build/libbsp.a(board.c.obj)
+ .debug_frame   0x00000504      0x1d4 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal.c.obj)
+ .debug_frame   0x000006d8      0x128 D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_cortex.c.obj)
+ .debug_frame   0x00000800      0x17c D:/STM32_project/rtos_kernel/build/libbsp.a(stm32f1xx_hal_rcc.c.obj)
+ .debug_frame   0x0000097c       0x30 D:/STM32_project/rtos_kernel/build/libbsp.a(system_stm32f1xx.c.obj)
+ .debug_frame   0x000009ac       0x58 D:/STM32_project/rtos_kernel/build/libkernel_core.a(irq.c.obj)
+ .debug_frame   0x00000a04       0x20 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-memset.o)
+ .debug_frame   0x00000a24       0xb0 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-lock.o)
+ .debug_frame   0x00000ad4       0x64 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__call_atexit.o)
+ .debug_frame   0x00000b38       0x2c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-atexit.o)
+ .debug_frame   0x00000b64       0x38 D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-fini.o)
+ .debug_frame   0x00000b9c       0x3c D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib\libg.a(libc_a-__atexit.o)

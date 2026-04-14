@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Cortex Debug (ST-Link)",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/stm32f103cbt6/build/stm32.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "stlink",
+      "device": "STM32F103CB",
+      "interface": "swd",
+      "serverpath": "D:\\RT-ThreadStudio\\repo\\Extract\\Debugger_Support_Packages\\STMicroelectronics\\ST-LINK_Debugger\\1.6.0\\ST-LINK_gdbserver.exe",
+      "serverArgs": ["-p", "50000"],
+      "preLaunchTask": "flash: STM32_Programmer_CLI",
+      "svdFile": "${workspaceFolder}/stm32f103cbt6/Device/ST/STM32F1xx/STM32F103.svd"
+    }
+  ]
+}

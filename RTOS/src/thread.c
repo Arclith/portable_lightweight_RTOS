@@ -69,14 +69,7 @@ void app_thread_init(void)
     thread_init(&main_thread, "main", main, NULL, 1, main_stack, sizeof(main_stack));
 }
 
-void main(void *arg) __attribute__((weak));
-void main(void *arg)
-{
-    (void)arg;
-    while (1) {
-        thread_yield();
-    }
-}
+
 
 /**
  * @brief 让当前线程延时指定 tick 后再参与调度。

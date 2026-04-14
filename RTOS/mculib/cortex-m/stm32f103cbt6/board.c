@@ -4,9 +4,7 @@
  */
 
 #include "stm32f1xx_hal.h"
-#include "cpuport.h"
-/* 使用内核配置项来设置 systick 频率 */
-#include "config.h"
+#include "kernel.h"
 
 static void SystemClock_Config(void)
 {

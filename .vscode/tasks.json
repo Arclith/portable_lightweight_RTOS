@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "objcopy: elf -> hex",
+      "type": "shell",
+      "command": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin\\arm-none-eabi-objcopy.exe",
+      "args": [
+        "-O", "ihex",
+        "${workspaceFolder}\\stm32f103cbt6\\build\\stm32.elf",
+        "${workspaceFolder}\\stm32f103cbt6\\build\\stm32.hex"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "flash: STM32_Programmer_CLI",
+      "type": "shell",
+      "dependsOn": "objcopy: elf -> hex",
+      "command": "D:\\RT-ThreadStudio\\repo\\Extract\\Debugger_Support_Packages\\STMicroelectronics\\ST-LINK_Debugger\\1.6.0\\tools\\bin\\STM32_Programmer_CLI.exe",
+      "args": [
+        "-c", "port=SWD",
+        "-w", "${workspaceFolder}\\stm32f103cbt6\\build\\stm32.hex", "0x08000000",
+        "-v",
+        "-rst"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "echo": true,
+        "focus": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}
