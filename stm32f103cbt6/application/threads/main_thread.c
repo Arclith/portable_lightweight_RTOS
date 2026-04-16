@@ -13,6 +13,7 @@ void main(void *arg)
     LED_Init(&led);
     LED_SetState(&led, LED_ON);
     while (1) {
-        thread_yield();
+        thread_delay(500);
+        LED_Toggle(&led);
     }
 }

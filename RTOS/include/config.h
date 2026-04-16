@@ -4,7 +4,7 @@
 /* 最大线程数量 */
 #define CONFIG_MAX_THREADS 16u
 
-/* 优先级数量，数值越大优先级越高 */
+/* 优先级数量([0, CONFIG_MAX_PRIORITIES - 1]) ,优先级越高数值越大 */
 #define CONFIG_MAX_PRIORITIES 8u
 
 /* 系统节拍频率（Hz） */

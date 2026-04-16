@@ -19,7 +19,7 @@ static inline uint32_t ready_bitmap_valid_mask(void)
  */
 static inline void ready_bitmap_set(uint8_t priority)
 {
-    kernel_state.ready_bitmap |= (1u << priority);
+    kernel_state.ready_bitmap |= (1u << (priority));
 }
 
 /**
@@ -65,10 +65,24 @@ thread_t *ready_list_pop(ready_list_t *list, uint8_t priority)
 }
 
 /**
+ * @brief 获取就绪链表的头部线程。
+ * @param list 目标就绪链表。
+ * @return 头部线程指针；若链表为空返回 NULL。
+ */
+thread_t *ready_list_top(ready_list_t *list)
+{
+    list_t *node = list_front(&list->head);
+    if (node == NULL) {
+        return NULL;
+    }
+    return CONTAINER_OF(node, thread_t, list);
+}
+
+/**
  * @brief 获取当前最高可运行优先级。
  * @return 最高优先级索引；若无可运行线程返回 -1。
  */
-int highest_ready_priority(void)
+uint8_t highest_ready_priority(void)
 {
     uint32_t bitmap = kernel_state.ready_bitmap & ready_bitmap_valid_mask();
 
@@ -118,11 +132,11 @@ int highest_ready_priority(void)
 void schedule(void)
 {
     uint8_t prio;
+    uint8_t level;
     thread_t *current;
     thread_t *thread;
 
-    interrupt_disable();
-
+    level = interrupt_disable();
     current = get_current_thread();
     prio = highest_ready_priority();
 
@@ -130,28 +144,30 @@ void schedule(void)
     if (current == NULL) {
         
         /* 获取最高优先级的线程作为第一个运行的线程 */
-        thread = ready_list_pop(&kernel_state.ready_lists[prio], prio);
+        thread = ready_list_top(&kernel_state.ready_lists[prio]);
         thread->tcb.state = THREAD_RUNNING;
         kernel_state.current_thread = thread;
-        start_first_thread(thread);
-        interrupt_enable();
-        return;
+ 
+    interrupt_enable(level);
+    start_first_thread(thread);
+    return; 
     }
 
 
     /*如果当前线程的优先级高于或等于就绪链表中最高优先级线程的优先级，则返回*/
     if ( current->tcb.state == THREAD_RUNNING && prio <= (int)current->tcb.priority) {
-        interrupt_enable();
+        interrupt_enable(level);
         return;
     }
     
-    /*从就绪链表中弹出最高优先级线程*/
-    thread = ready_list_pop(&kernel_state.ready_lists[prio], prio);
+    /*从就绪链表中获取最高优先级线程*/
+    thread = ready_list_top(&kernel_state.ready_lists[prio]);
     thread->tcb.state = THREAD_RUNNING;
 
     /*将当前线程加入就绪链表*/
     if (current->tcb.state == THREAD_RUNNING) {
         current->tcb.state = THREAD_READY;
+        ready_list_pop(&kernel_state.ready_lists[current->tcb.priority], current->tcb.priority);
         ready_list_push(&kernel_state.ready_lists[current->tcb.priority],
                         current,
                         current->tcb.priority);
@@ -164,5 +180,5 @@ void schedule(void)
     } else {
         context_switch(current, thread);
     }
-    interrupt_enable();
+    interrupt_enable(level);
 }

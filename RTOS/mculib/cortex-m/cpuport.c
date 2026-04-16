@@ -82,36 +82,6 @@ void *port_load_sp(thread_t *t)
     return (t != NULL) ? t->tcb.sp : NULL;
 }
 
-/* 嵌套的临界区实现（基于 PRIMASK）。
- * 语义：首次进入时保存当前 PRIMASK，并将 PRIMASK 置 1（禁用可屏蔽中断）；
- * 每次进入计数器加 1，退出时计数器减 1，当计数回到 0 时恢复保存的 PRIMASK。
- * 这样保证如果在进入临界区前中断已被禁止，外层退出后仍保持禁用。
- */
-static uint32_t cpuport_crit_nesting = 0u;
-
-void interrupt_disable(void)
-{
-    /* 使用 CPSID 禁用中断（只在最外层真正执行），并维护嵌套计数。
-     * 既然采用了全局计数的策略，就直接通过 CPSID/CPSIE 控制 PRIMASK。 */
-    if (cpuport_crit_nesting == 0u) {
-        __asm volatile ("cpsid i" ::: "memory");
-    }
-    cpuport_crit_nesting++;
-}
-
-void interrupt_enable(void)
-{
-    if (cpuport_crit_nesting == 0u) {
-        /* 防御：未进入临界区，直接返回 */
-        return;
-    }
-
-    cpuport_crit_nesting--;
-    if (cpuport_crit_nesting == 0u) {
-        __asm volatile ("cpsie i" ::: "memory");
-    }
-}
-
 
 void context_switch(thread_t *from, thread_t *to)
 {

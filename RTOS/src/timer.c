@@ -5,10 +5,11 @@
  */
 void systick_handler(void)
 {
-    interrupt_disable();
+    uint8_t level;
+    level = interrupt_disable();
     ++kernel_state.tick_counter;
     wait_thread_wake();
-    interrupt_enable();
+    interrupt_enable(level);
 }
 
 

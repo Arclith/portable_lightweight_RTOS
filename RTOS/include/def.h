@@ -51,7 +51,7 @@ typedef struct kernel_thread {
 
 typedef struct {
     int32_t count;
-} semaphore_t;
+} sem_t;
 
 typedef struct {
     list_t head;

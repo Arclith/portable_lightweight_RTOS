@@ -17,17 +17,11 @@
 //No help, variable specified on the command line.
 ARM_GCC_ROOT:STRING=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin
 
-//Board directory under mculib/<arch>/
-BSP_BOARD:STRING=stm32f103cbt6
+//Path to a program.
+ARM_OBJCOPY:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objcopy.exe
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-addr2line.exe
-
-//Path to a program.
-CMAKE_AR:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-ar.exe
-
-//ASM compiler
-CMAKE_ASM_COMPILER:STRING=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe
 
 //A wrapper around 'ar' adding the appropriate '--plugin' option
 // for the GCC compiler
@@ -70,7 +64,7 @@ CMAKE_C_COMPILER_AR:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-
 CMAKE_C_COMPILER_RANLIB:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc-ranlib.exe
 
 //Flags used by the C compiler during all build types.
-CMAKE_C_FLAGS:STRING=
+CMAKE_C_FLAGS:STRING=-ffunction-sections -fdata-sections
 
 //Flags used by the C compiler during DEBUG builds.
 CMAKE_C_FLAGS_DEBUG:STRING=-g
@@ -84,14 +78,11 @@ CMAKE_C_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
 //Flags used by the C compiler during RELWITHDEBINFO builds.
 CMAKE_C_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
 
-//Libraries linked by default with all C applications.
-CMAKE_C_STANDARD_LIBRARIES:STRING=-lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
-
 //Path to a program.
 CMAKE_DLLTOOL:FILEPATH=CMAKE_DLLTOOL-NOTFOUND
 
 //Flags used by the linker during all build types.
-CMAKE_EXE_LINKER_FLAGS:STRING=
+CMAKE_EXE_LINKER_FLAGS:STRING=--specs=nosys.specs -Wl,--gc-sections
 
 //Flags used by the linker during DEBUG builds.
 CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=
@@ -111,11 +102,8 @@ CMAKE_EXPORT_COMPILE_COMMANDS:BOOL=TRUE
 //Value Computed by CMake.
 CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=D:/STM32_project/rtos_kernel/build/CMakeFiles/pkgRedirects
 
-//Convert GNU import libraries to MS format (requires Visual Studio)
-CMAKE_GNUtoMS:BOOL=OFF
-
 //Install path prefix, prepended onto install directories.
-CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/kernel_core
+CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/stm32_project
 
 //Path to a program.
 CMAKE_LINKER:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-ld.exe
@@ -147,9 +135,6 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 CMAKE_NM:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-nm.exe
 
 //Path to a program.
-CMAKE_OBJCOPY:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objcopy.exe
-
-//Path to a program.
 CMAKE_OBJDUMP:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-objdump.exe
 
 //Value Computed by CMake
@@ -159,28 +144,10 @@ CMAKE_PROJECT_DESCRIPTION:STATIC=
 CMAKE_PROJECT_HOMEPAGE_URL:STATIC=
 
 //Value Computed by CMake
-CMAKE_PROJECT_NAME:STATIC=kernel_core
+CMAKE_PROJECT_NAME:STATIC=stm32_project
 
 //Path to a program.
 CMAKE_RANLIB:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-ranlib.exe
-
-//RC compiler
-CMAKE_RC_COMPILER:FILEPATH=windres
-
-//Flags for Windows Resource Compiler during all build types.
-CMAKE_RC_FLAGS:STRING=
-
-//Flags for Windows Resource Compiler during DEBUG builds.
-CMAKE_RC_FLAGS_DEBUG:STRING=
-
-//Flags for Windows Resource Compiler during MINSIZEREL builds.
-CMAKE_RC_FLAGS_MINSIZEREL:STRING=
-
-//Flags for Windows Resource Compiler during RELEASE builds.
-CMAKE_RC_FLAGS_RELEASE:STRING=
-
-//Flags for Windows Resource Compiler during RELWITHDEBINFO builds.
-CMAKE_RC_FLAGS_RELWITHDEBINFO:STRING=
 
 //Path to a program.
 CMAKE_READELF:FILEPATH=D:/STM32CubeCLT_1.19.0/GNU-tools-for-STM32/bin/arm-none-eabi-readelf.exe
@@ -247,32 +214,14 @@ CMAKE_TOOLCHAIN_FILE:STRING=d:/STM32_project/rtos_kernel/cmake/toolchains/arm-no
 // Studio IDE projects all commands are done without /nologo.
 CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 
-//CPU architecture directory under mculib/
-CPU_ARCH:STRING=cortex-m
-
-//BSP source file under mculib/
-KERNEL_BSP_SOURCE:STRING=cortex-m/stm32f103cbt6/board.c
-
-//Build host-style smoke tests
-KERNEL_ENABLE_TESTS:BOOL=ON
-
-//Linker script under mculib/
-KERNEL_LINKER_SCRIPT:STRING=cortex-m/stm32f103cbt6/link.ld
-
-//Port source file under mculib/
-KERNEL_PORT_SOURCE:STRING=cortex-m/cpuport.c
-
-//Startup file under mculib/
-KERNEL_STARTUP_SOURCE:STRING=cortex-m/stm32f103cbt6/startup.s
+//Value Computed by CMake
+stm32_project_BINARY_DIR:STATIC=D:/STM32_project/rtos_kernel/build
 
 //Value Computed by CMake
-kernel_core_BINARY_DIR:STATIC=D:/STM32_project/rtos_kernel/build
+stm32_project_IS_TOP_LEVEL:STATIC=ON
 
 //Value Computed by CMake
-kernel_core_IS_TOP_LEVEL:STATIC=ON
-
-//Value Computed by CMake
-kernel_core_SOURCE_DIR:STATIC=D:/STM32_project/rtos_kernel
+stm32_project_SOURCE_DIR:STATIC=D:/STM32_project/rtos_kernel
 
 
 ########################
@@ -281,10 +230,6 @@ kernel_core_SOURCE_DIR:STATIC=D:/STM32_project/rtos_kernel
 
 //ADVANCED property for variable: CMAKE_ADDR2LINE
 CMAKE_ADDR2LINE-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_AR
-CMAKE_AR-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_ASM_COMPILER
-CMAKE_ASM_COMPILER-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_ASM_COMPILER_AR
 CMAKE_ASM_COMPILER_AR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_ASM_COMPILER_RANLIB
@@ -314,8 +259,6 @@ CMAKE_COMMAND:INTERNAL=D:/STM32CubeCLT_1.19.0/CMake/bin/cmake.exe
 CMAKE_CPACK_COMMAND:INTERNAL=D:/STM32CubeCLT_1.19.0/CMake/bin/cpack.exe
 //Path to ctest program executable.
 CMAKE_CTEST_COMMAND:INTERNAL=D:/STM32CubeCLT_1.19.0/CMake/bin/ctest.exe
-//ADVANCED property for variable: CMAKE_C_COMPILER
-CMAKE_C_COMPILER-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_C_COMPILER_AR
 CMAKE_C_COMPILER_AR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_C_COMPILER_RANLIB
@@ -330,8 +273,6 @@ CMAKE_C_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1
 CMAKE_C_FLAGS_RELEASE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_C_FLAGS_RELWITHDEBINFO
 CMAKE_C_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_C_STANDARD_LIBRARIES
-CMAKE_C_STANDARD_LIBRARIES-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_DLLTOOL
 CMAKE_DLLTOOL-ADVANCED:INTERNAL=1
 //Path to cache edit program executable.
@@ -365,8 +306,6 @@ CMAKE_GENERATOR_TOOLSET:INTERNAL=
 CMAKE_HOME_DIRECTORY:INTERNAL=D:/STM32_project/rtos_kernel
 //ADVANCED property for variable: CMAKE_LINKER
 CMAKE_LINKER-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_MAKE_PROGRAM
-CMAKE_MAKE_PROGRAM-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS
 CMAKE_MODULE_LINKER_FLAGS-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_DEBUG
@@ -381,27 +320,12 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
 CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=1
-//ADVANCED property for variable: CMAKE_OBJCOPY
-CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
 CMAKE_OBJDUMP-ADVANCED:INTERNAL=1
 //Platform information initialized
 CMAKE_PLATFORM_INFO_INITIALIZED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_RANLIB
 CMAKE_RANLIB-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_RC_COMPILER
-CMAKE_RC_COMPILER-ADVANCED:INTERNAL=1
-CMAKE_RC_COMPILER_WORKS:INTERNAL=1
-//ADVANCED property for variable: CMAKE_RC_FLAGS
-CMAKE_RC_FLAGS-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_RC_FLAGS_DEBUG
-CMAKE_RC_FLAGS_DEBUG-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_RC_FLAGS_MINSIZEREL
-CMAKE_RC_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_RC_FLAGS_RELEASE
-CMAKE_RC_FLAGS_RELEASE-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_RC_FLAGS_RELWITHDEBINFO
-CMAKE_RC_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_READELF
 CMAKE_READELF-ADVANCED:INTERNAL=1
 //Path to CMake installation.
@@ -436,6 +360,4 @@ CMAKE_STRIP-ADVANCED:INTERNAL=1
 CMAKE_TAPI-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
-//linker supports push/pop state
-_CMAKE_LINKER_PUSHPOP_STATE_SUPPORTED:INTERNAL=TRUE
 

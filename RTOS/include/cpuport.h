@@ -10,27 +10,19 @@ extern "C" {
 /**
  * @brief 开中断。
  */
-void interrupt_enable(void);
+void interrupt_enable(uint8_t level);
 
 /**
  * @brief 关中断。
  */
-void interrupt_disable(void);
+uint8_t interrupt_disable(void);
 
-/**
- * @brief 执行空闲任务。
- */
-void idle(void);
 
 /**
  * @brief 板级初始化钩子（时钟、内存、基础外设）。
  */
 void board_init(void);
 
-/**
- * @brief 软件定时器初始化。
- */
-void soft_timer_init(void);
 
 /**
  * @brief 启动首个线程。

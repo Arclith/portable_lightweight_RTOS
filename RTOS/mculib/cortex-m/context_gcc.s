@@ -11,11 +11,12 @@
     .global PendSV_Handler
     .type PendSV_Handler, %function
 PendSV_Handler:
+    CPSID   I                   /* 禁止中断以保护上下文切换过程 */
     push {lr}                 /* 将 EXC_RETURN 保存到处理程序栈（MSP） */
 
-    /* 读取当前进程栈指针（PSP） */
+    /* 读取当前线程栈指针（PSP） */
     mrs r0, psp
-    /* 将被调用者保存寄存器 R4-R11 压入进程栈 */
+    /* 将被调用者保存寄存器 R4-R11 压入线程栈 */
     stmdb r0!, {r4-r11}
 
     /* r0 现在等于新的 SP（在推入 R4-R11 之后），将其保存到旧线程的 tcb.sp */
@@ -44,6 +45,7 @@ PendSV_Handler:
 
 2:
     pop {lr}
+    CPSIE   I                   /* 允许中断 */
     bx lr
 
     .size PendSV_Handler, .-PendSV_Handler
@@ -55,30 +57,50 @@ PendSV_Handler:
 
     .global start_first_thread
     .type start_first_thread, %function
-start_first_thread:
+start_first_thread: 
     /* 参数：r0 = thread_t *to */
     cmp r0, #0
     beq 1f
 
-    /* 调用 port_load_sp(to) -> 返回 sp 到 r0 */
+    svc 0
+1:
+    bx lr
+
+    .size start_first_thread, .-start_first_thread
+
+
+
+    .global SVC_Handler
+    .type SVC_Handler, %function
+SVC_Handler:
+
+        /* 调用 port_load_sp(to) -> 返回 sp 到 r0 */
     bl port_load_sp
 
     /* r0 = sp（指向保存的 R4） */
     /* 从栈中恢复 R4-R11 并前进指针 */
     ldmia r0!, {r4-r11}
+
     /* 将 PSP 设置为 R4-R11 之后的位置（使异常返回弹出 xPSR..R0） */
     msr psp, r0
-
-    /* 切换为使用 PSP 的线程模式 */
-    movs r1, #2
-    msr CONTROL, r1
-    isb
-
-    /* 使用 PSP 进行异常返回到线程：EXC_RETURN 值 0xFFFFFFFD */
+    
     ldr r0, =0xFFFFFFFD
     bx r0
 
-1:
-    bx lr
+    .size SVC_Handler, .-SVC_Handler
 
-    .size start_first_thread, .-start_first_thread
+
+    .global interrupt_disable
+    .type interrupt_disable, %function
+interrupt_disable:
+    MRS     R0, PRIMASK
+    CPSID   I
+    BX      LR
+
+
+    .global interrupt_enable
+    .type interrupt_enable, %function
+interrupt_enable:
+    MSR     PRIMASK, R0
+    BX      LR
+

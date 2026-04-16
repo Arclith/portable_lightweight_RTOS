@@ -21,7 +21,7 @@ void lists_init(void)
  */
 void init_kernel(void)
 {
-    memset(&kernel_state, 0, sizeof(kernel_state));
+  //  memset(&kernel_state, 0, sizeof(kernel_state));
     lists_init();
 }
 
@@ -37,7 +37,9 @@ void init_kernel(void)
  */
 void startup(void)
 {
-    interrupt_disable();
+    uint8_t level;
+
+    level = interrupt_disable();
 
     init_kernel();
 
@@ -51,6 +53,8 @@ void startup(void)
 #endif
 
     app_thread_init();
+
+    interrupt_enable(level);
 
     schedule();
 

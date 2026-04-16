@@ -51,6 +51,11 @@ void main(void *arg);
  */
 void timer_thread_init();
 
+/**
+ * @brief 执行空闲任务。
+ */
+void idle(void *arg);
+
 #ifdef __cplusplus
 }
 #endif

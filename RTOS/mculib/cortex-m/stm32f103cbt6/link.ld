@@ -8,7 +8,7 @@ ENTRY(Reset_Handler)
 
 /* 最小堆栈预留，可按项目需求调整 */
 _Min_Heap_Size  = 0x400;  /* 1 KB */
-_Min_Stack_Size = 0x400;  /* 1 KB */
+_Min_Stack_Size = 0x800;  /* 1 KB */
 
 MEMORY
 {

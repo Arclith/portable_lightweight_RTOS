@@ -134,17 +134,13 @@ Default_Handler:
 .weak NMI_Handler
 .thumb_set NMI_Handler, Default_Handler
 
-.weak HardFault_Handler
-.thumb_set HardFault_Handler, Default_Handler
 
-.weak MemManage_Handler
-.thumb_set MemManage_Handler, Default_Handler
 
-.weak BusFault_Handler
-.thumb_set BusFault_Handler, Default_Handler
 
-.weak UsageFault_Handler
-.thumb_set UsageFault_Handler, Default_Handler
+
+
+
+
 
 .weak SVC_Handler
 .thumb_set SVC_Handler, Default_Handler

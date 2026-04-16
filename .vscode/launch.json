@@ -3,16 +3,24 @@
   "configurations": [
     {
       "name": "Cortex Debug (ST-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "stlink",
       "cwd": "${workspaceFolder}",
       "executable": "${workspaceFolder}/stm32f103cbt6/build/stm32.elf",
-      "request": "launch",
-      "type": "cortex-debug",
-      "servertype": "stlink",
       "device": "STM32F103CB",
       "interface": "swd",
       "serverpath": "D:\\RT-ThreadStudio\\repo\\Extract\\Debugger_Support_Packages\\STMicroelectronics\\ST-LINK_Debugger\\1.6.0\\ST-LINK_gdbserver.exe",
-      "serverArgs": ["-p", "50000"],
+      "stlinkPath": "D:\\RT-ThreadStudio\\repo\\Extract\\Debugger_Support_Packages\\STMicroelectronics\\ST-LINK_Debugger\\1.6.0\\ST-LINK_gdbserver.exe",
+      "stm32cubeprogrammer": "D:\\RT-ThreadStudio\\repo\\Extract\\Debugger_Support_Packages\\STMicroelectronics\\ST-LINK_Debugger\\1.6.0\\tools\\bin",
+      "armToolchainPath": "D:\\STM32CubeCLT_1.19.0\\GNU-tools-for-STM32\\bin",
+      "toolchainPrefix": "arm-none-eabi",
+      
+  // Keep debug console from automatically opening and showing adapter internals
+  "internalConsoleOptions": "neverOpen",
       "preLaunchTask": "flash: STM32_Programmer_CLI",
+      "runToEntryPoint": "main",
+      "targetId": "STM32F103CB",
       "svdFile": "${workspaceFolder}/stm32f103cbt6/Device/ST/STM32F1xx/STM32F103.svd"
     }
   ]

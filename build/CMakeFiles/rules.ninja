@@ -6,7 +6,7 @@
 # It is included in the main 'build.ninja'.
 
 # =============================================================================
-# Project: kernel_core
+# Project: stm32_project
 # Configurations: Debug
 # =============================================================================
 # =============================================================================
@@ -14,7 +14,7 @@
 #############################################
 # Rule for compiling C files.
 
-rule C_COMPILER__kernel_core_unscanned_Debug
+rule C_COMPILER__rtos_unscanned_Debug
   depfile = $DEP_FILE
   deps = gcc
   command = ${LAUNCHER}${CODE_CHECK}D:\STM32CubeCLT_1.19.0\GNU-tools-for-STM32\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
@@ -24,7 +24,7 @@ rule C_COMPILER__kernel_core_unscanned_Debug
 #############################################
 # Rule for linking C static library.
 
-rule C_STATIC_LIBRARY_LINKER__kernel_core_Debug
+rule C_STATIC_LIBRARY_LINKER__rtos_Debug
   command = C:\Windows\system32\cmd.exe /C "$PRE_LINK && D:\STM32CubeCLT_1.19.0\CMake\bin\cmake.exe -E rm -f $TARGET_FILE && D:\STM32CubeCLT_1.19.0\GNU-tools-for-STM32\bin\arm-none-eabi-ar.exe qc $TARGET_FILE $LINK_FLAGS $in && D:\STM32CubeCLT_1.19.0\GNU-tools-for-STM32\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
   description = Linking C static library $TARGET_FILE
   restat = $RESTAT
@@ -33,7 +33,7 @@ rule C_STATIC_LIBRARY_LINKER__kernel_core_Debug
 #############################################
 # Rule for compiling ASM files.
 
-rule ASM_COMPILER__bsp_unscanned_Debug
+rule ASM_COMPILER__stm32_objs_unscanned_Debug
   depfile = $DEP_FILE
   deps = gcc
   command = ${LAUNCHER}${CODE_CHECK}D:\STM32CubeCLT_1.19.0\GNU-tools-for-STM32\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
@@ -43,20 +43,11 @@ rule ASM_COMPILER__bsp_unscanned_Debug
 #############################################
 # Rule for compiling C files.
 
-rule C_COMPILER__bsp_unscanned_Debug
+rule C_COMPILER__stm32_objs_unscanned_Debug
   depfile = $DEP_FILE
   deps = gcc
   command = ${LAUNCHER}${CODE_CHECK}D:\STM32CubeCLT_1.19.0\GNU-tools-for-STM32\bin\arm-none-eabi-gcc.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
   description = Building C object $out
-
-
-#############################################
-# Rule for linking C static library.
-
-rule C_STATIC_LIBRARY_LINKER__bsp_Debug
-  command = C:\Windows\system32\cmd.exe /C "$PRE_LINK && D:\STM32CubeCLT_1.19.0\CMake\bin\cmake.exe -E rm -f $TARGET_FILE && D:\STM32CubeCLT_1.19.0\GNU-tools-for-STM32\bin\arm-none-eabi-ar.exe qc $TARGET_FILE $LINK_FLAGS $in && D:\STM32CubeCLT_1.19.0\GNU-tools-for-STM32\bin\arm-none-eabi-ranlib.exe $TARGET_FILE && $POST_BUILD"
-  description = Linking C static library $TARGET_FILE
-  restat = $RESTAT
 
 
 #############################################
@@ -73,6 +64,15 @@ rule CUSTOM_COMMAND
 rule RERUN_CMAKE
   command = D:\STM32CubeCLT_1.19.0\CMake\bin\cmake.exe --regenerate-during-build -SD:\STM32_project\rtos_kernel -BD:\STM32_project\rtos_kernel\build
   description = Re-running CMake...
+  generator = 1
+
+
+#############################################
+# Rule for re-checking globbed directories.
+
+rule VERIFY_GLOBS
+  command = D:\STM32CubeCLT_1.19.0\CMake\bin\cmake.exe -P D:\STM32_project\rtos_kernel\build\CMakeFiles\VerifyGlobs.cmake
+  description = Re-checking globbed directories...
   generator = 1
 
 
