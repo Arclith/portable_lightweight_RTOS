@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 #include "kernel.h"
 
@@ -37,9 +35,10 @@ bool thread_init(thread_t *thread,
     ASSERT(thread != NULL);
     ASSERT(entry != NULL);
     ASSERT(priority < CONFIG_MAX_PRIORITIES);
-    ASSERT(kernel_state.thread_counter < CONFIG_MAX_THREADS);
+    ASSERT(kernel_obj.thread_counter < CONFIG_MAX_THREADS);
 
     memset(thread, 0, sizeof(*thread));
+    memset(stack_addr,0xa5,stack_size);
     thread->tcb.name = name;
     thread->tcb.entry = entry;
     thread->tcb.arg = arg;
@@ -54,8 +53,8 @@ bool thread_init(thread_t *thread,
     list_node_init(&thread->list);
     list_node_init(&thread->ipc_list);
 
-    ready_list_push(&kernel_state.ready_lists[priority], thread, priority);
-    ++kernel_state.thread_counter;
+    ready_list_push(&kernel_obj.ready_lists[priority], thread, priority);
+    ++kernel_obj.thread_counter;
     return true;
 }
 
@@ -89,13 +88,14 @@ void thread_delay(uint32_t ticks)
 {
     thread_t *current = get_current_thread();
     ASSERT(current != NULL);
+    ASSERT(!is_in_interrupt());
 
     uint8_t level;
     level = interrupt_disable();
 
     current->tcb.wake_tick = get_tick() + ticks;
     current->tcb.state = THREAD_BLOCKED;
-    ready_list_pop(&kernel_state.ready_lists[current->tcb.priority],
+    ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority],
                     current->tcb.priority);
     wait_thread_insert(current);
     interrupt_enable(level);
@@ -107,13 +107,13 @@ void thread_delay(uint32_t ticks)
  */
 void thread_yield(void)
 {
-    if (get_current_thread() == NULL) {
-        return;
-    }
+    thread_t *current = get_current_thread();
+    ASSERT(current != NULL);
+    ASSERT(!is_in_interrupt());
 
     uint8_t level;
     level = interrupt_disable();
-    get_current_thread()->tcb.state = THREAD_READY;
+    current->tcb.state = THREAD_READY;
     interrupt_enable(level);
     schedule();
 }

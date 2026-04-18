@@ -1,7 +1,6 @@
 #include "kernel.h"
 
 
-
 typedef uintptr_t stack_word_t;
 
 #define PORT_STACK_ALIGN_BYTES 8u

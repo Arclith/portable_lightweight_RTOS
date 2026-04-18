@@ -72,6 +72,13 @@ int kprintf(const char *fmt, ...);
 void assert_failed(const char *file, uint32_t line, const char *expr);
 
 /**
+ * @brief 检查线程栈是否发生溢出。
+ * @param thread 待检查的线程。
+ * @return true 栈已溢出（栈底魔数被破坏）；false 栈正常。
+ */
+void thread_stack_overflow_check(const thread_t *thread);
+
+/**
  * @brief 断言宏（DEBUG 模式生效）。
  */
 #ifdef DEBUG

@@ -1,6 +1,6 @@
-# 可移植 RTOS 内核框架
+# 可移植 RTOS 内核
 
-## 项目简介
+## 一、项目简介
 
 本项目是一个从零开始实现的轻量级、可移植的抢占式 RTOS（实时操作系统）内核框架。项目采用分层架构设计，核心代码完全平台无关，移植层通过标准接口与核心交互，支持 ARM Cortex-M、RISC-V 等多种架构。
 
@@ -14,65 +14,64 @@
 - **自主搭建完整工具链**：从底层搭建完整的开发工具链，包括 CMake 构建系统配置、arm-none-eabi-gcc 交叉编译工具、链接脚本设计、启动文件编写、stlink烧录和gdb调试，实现从源码编译、链接到生成 ELF/HEX 文件的完整构建流程，支持一键编译烧录调试
 - **STM32 完整移植与验证**：完成 RTOS 内核在 STM32F103CBT6（Cortex-M3）平台的移植实现，包括 PendSV 上下文切换、SVC 首次启动线程、SysTick 系统节拍源配置；通过实际测试代码验证内核各项功能的正确性，涵盖线程调度、同步机制、通信机制、中断管理和延时功能等核心模块
 
-## 目录
+## 二、目录
 
-- [可移植 RTOS 内核框架](#可移植-rtos-内核框架)
-  - [项目简介](#项目简介)
+- [可移植 RTOS 内核](#可移植-rtos-内核)
+  - [一、项目简介](#一项目简介)
     - [核心亮点](#核心亮点)
-  - [目录](#目录)
-  - [项目目录结构](#项目目录结构)
-  - [核心特性](#核心特性)
-  - [RTOS 详细设计](#rtos-详细设计)
-    - [架构分层](#架构分层)
-    - [线程管理](#线程管理)
-      - [线程控制块 (TCB)](#线程控制块-tcb)
-      - [线程状态机](#线程状态机)
-      - [线程 API](#线程-api)
-    - [调度算法](#调度算法)
-      - [就绪结构](#就绪结构)
-      - [调度流程](#调度流程)
-      - [最高优先级查找](#最高优先级查找)
-    - [上下文切换](#上下文切换)
-      - [上下文切换的分工](#上下文切换的分工)
-    - [IPC 通信机制](#ipc-通信机制)
-      - [信号量 (Semaphore)](#信号量-semaphore)
-      - [互斥锁 (Mutex)](#互斥锁-mutex)
-      - [消息队列 (Message Queue)](#消息队列-message-queue)
-      - [事件标志组 (Event)](#事件标志组-event)
-      - [IPC API 及用法](#ipc-api-及用法)
-    - [中断管理](#中断管理)
-      - [中断管理 API 及用法](#中断管理-api-及用法)
-    - [系统节拍与延时](#系统节拍与延时)
-      - [SysTick 处理流程](#systick-处理流程)
-      - [`systick_handler()` 核心逻辑](#systick_handler-核心逻辑)
-      - [延时队列](#延时队列)
-  - [STM32 移植实现](#stm32-移植实现)
-    - [硬件平台](#硬件平台)
-    - [移植层文件](#移植层文件)
-    - [PendSV 上下文切换](#pendsv-上下文切换)
-      - [触发机制](#触发机制)
-      - [优先级配置](#优先级配置)
-    - [SysTick 节拍源](#systick-节拍源)
-    - [板级初始化](#板级初始化)
-  - [移植指南](#移植指南)
-    - [移植步骤](#移植步骤)
-    - [Port 层 API 清单](#port-层-api-清单)
-    - [移植检查清单](#移植检查清单)
-  - [构建方法](#构建方法)
-    - [环境要求](#环境要求)
-    - [构建命令](#构建命令)
-    - [构建产物](#构建产物)
-  - [配置选项](#配置选项)
-  - [使用示例](#使用示例)
-    - [创建线程](#创建线程)
-    - [使用信号量](#使用信号量)
-    - [使用消息队列](#使用消息队列)
-    - [使用事件标志组](#使用事件标志组)
-  - [许可证](#许可证)
+  - [二、目录](#二目录)
+  - [三、项目目录结构](#三项目目录结构)
+  - [四、核心特性](#四核心特性)
+  - [五、RTOS 详细设计](#五rtos-详细设计)
+    - [5.1 架构分层](#51-架构分层)
+    - [5.2 线程管理](#52-线程管理)
+      - [5.2.1 线程控制块 (TCB)](#521-线程控制块-tcb)
+      - [5.2.2 线程对象类型](#522-线程对象类型)
+      - [5.2.3 线程状态机](#523-线程状态机)
+      - [5.2.4 栈溢出检测](#524-栈溢出检测)
+      - [5.2.5 线程 API](#525-线程-api)
+    - [5.3 调度算法](#53-调度算法)
+      - [5.3.1 就绪链表](#531-就绪链表)
+      - [5.3.2 调度流程](#532-调度流程)
+      - [5.3.3 最高优先级查找](#533-最高优先级查找)
+      - [5.3.4 上下文切换的分工](#534-上下文切换的分工)
+    - [5.4 线程阻塞与唤醒](#54-线程阻塞与唤醒)
+    - [5.5 中断管理](#55-中断管理)
+    - [5.6 IPC 通信机制](#56-ipc-通信机制)
+      - [5.6.1 信号量 (Semaphore)](#561-信号量-semaphore)
+      - [5.6.2 互斥锁 (Mutex)](#562-互斥锁-mutex)
+      - [5.6.3 消息队列 (Message Queue)](#563-消息队列-message-queue)
+      - [5.6.4 事件标志组 (Event)](#564-事件标志组-event)
+      - [5.6.5 IPC API 及用法](#565-ipc-api-及用法)
+  - [六、STM32 移植与内核功能验证](#六stm32-移植与内核功能验证)
+    - [6.1 硬件平台](#61-硬件平台)
+    - [6.2 移植层文件](#62-移植层文件)
+    - [6.3 核心 API 实现](#63-核心-api-实现)
+      - [6.3.1 开关中断与嵌套保护](#631-开关中断与嵌套保护)
+      - [6.3.2 首次启动线程 (SVC)](#632-首次启动线程-svc)
+      - [6.3.3 PendSV 上下文切换](#633-pendsv-上下文切换)
+    - [6.4 SysTick 节拍源](#64-systick-节拍源)
+    - [6.5 板级初始化](#65-板级初始化)
+    - [6.6 RTOS 功能验证与测试](#66-rtos-功能验证与测试)
+  - [七、移植指南](#七移植指南)
+    - [7.1 移植步骤](#71-移植步骤)
+    - [7.2 Port 层 API 清单](#72-port-层-api-清单)
+    - [7.3 移植检查清单](#73-移植检查清单)
+  - [八、构建方法](#八构建方法)
+    - [8.1 环境要求](#81-环境要求)
+    - [8.2 构建命令](#82-构建命令)
+    - [8.3 构建产物](#83-构建产物)
+  - [九、配置选项](#九配置选项)
+  - [十、使用示例](#十使用示例)
+    - [10.1 创建线程](#101-创建线程)
+    - [10.2 使用信号量](#102-使用信号量)
+    - [10.3 使用消息队列](#103-使用消息队列)
+    - [10.4 使用事件标志组](#104-使用事件标志组)
+  - [十一、许可证](#十一许可证)
 
 ---
 
-## 项目目录结构
+## 三、项目目录结构
 
 ```text
 rtos_kernel/
@@ -94,7 +93,7 @@ rtos_kernel/
 │   │   ├── timer.h                   # 节拍与定时器 API
 │   │   ├── ipc.h                     # IPC 原语 API（信号量/互斥锁/消息队列/事件）
 │   │   ├── irq.h                     # 中断管理 API
-│   │   ├── kservice.h                # 内核服务（kprintf、ASSERT 等）
+│   │   ├── kservice.h                # 内核服务
 │   │   └── cpuport.h                 # 移植层接口声明
 │   │
 │   ├── src/                          # 内核核心实现（平台无关）
@@ -107,8 +106,8 @@ rtos_kernel/
 │   │
 │   └── mculib/                       # 架构移植层
 │       ├── cortex-m/                 # ARM Cortex-M 移植
-│       │   ├── cpuport.c             # Cortex-M 端口实现（栈帧初始化、PendSV 触发）
-│       │   ├── context_gcc.s         # GCC 汇编（PendSV_Handler、SVC_Handler、中断开关）
+│       │   ├── cpuport.c             # Cortex-M 接口实现（栈帧初始化、PendSV 触发）
+│       │   ├── context_gcc.s         # ARM 汇编（PendSV_Handler、SVC_Handler、中断开关）
 │       │   └── stm32f103cbt6/        # STM32F103CBT6 板级支持
 │       │       ├── board.c           # 板级初始化（时钟、HAL、UART）
 │       │       ├── startup.s         # 启动文件（向量表、复位入口）
@@ -145,21 +144,21 @@ rtos_kernel/
 
 ---
 
-## 核心特性
+## 四、核心特性
 
 - **抢占式优先级调度**：支持多优先级，同优先级 FIFO 轮转
 - **O(1) 调度复杂度**：位图 + 链表组合，常数时间查找最高就绪优先级
 - **丰富的 IPC 原语**：信号量、互斥锁（含优先级继承）、消息队列、事件标志组
-- **中断安全**：提供 ISR 专用的非阻塞 IPC 接口
+- **中断安全**：阻塞函数自动检测中断上下文，中断中调用带超时的阻塞操作会触发断言
 - **分层可移植设计**：核心代码平台无关，移植层通过标准接口对接
 - **断言调试支持**：支持 ASSERT，失败时输出文件/行号/表达式
 - **CMake 构建系统**：支持交叉编译，自动生成 ELF/HEX 文件
 
 ---
 
-## RTOS 详细设计
+## 五、RTOS 详细设计
 
-### 架构分层
+### 5.1 架构分层
 
 ```
 ┌─────────────────────────────────────────┐
@@ -181,9 +180,9 @@ rtos_kernel/
 
 **依赖方向**：核心 → 移植层接口（单向依赖），核心不直接访问硬件寄存器。
 
-### 线程管理
+### 5.2 线程管理
 
-#### 线程控制块 (TCB)
+#### 5.2.1 线程控制块 (TCB)
 
 定义在 [def.h](file:///d:/STM32_project/rtos_kernel/RTOS/include/def.h#L30-L50)：
 
@@ -204,18 +203,68 @@ typedef struct tcb {
 } tcb_t;
 ```
 
-#### 线程状态机
+#### 5.2.2 线程对象类型
 
-```
-READY ──调度──> RUNNING ──时间片到/主动让出──> READY
-                  │
-              等待IPC/延时
-                  │
-                  v
-              BLOCKED ──事件到达/超时──> READY
+```c
+typedef struct kernel_thread {
+    list_t list;       // 用于链接到就绪/等待队列的节点
+    list_t ipc_list;   // 用于 IPC 等待队列的节点
+    tcb_t tcb;         // 线程控制块（实际线程元数据）
+} thread_t;
 ```
 
-#### 线程 API
+**说明**：
+
+- `thread_t` 是应用层使用的完整线程对象
+- 包含两个链表节点：`list` 用于就绪队列管理，`ipc_list` 用于 IPC 等待队列管理
+- `tcb` 成员存储线程的实际元数据（优先级、状态、栈信息等）
+
+#### 5.2.3 线程状态机
+
+```mermaid
+stateDiagram-v2
+    [*] --> READY: 创建线程
+    READY --> RUNNING: 调度器选中
+    RUNNING --> READY: 时间片到/主动让出
+    RUNNING --> READY: 被高优先级抢占
+    RUNNING --> BLOCKED: 等待IPC/延时
+    BLOCKED --> READY: 事件到达/超时唤醒
+```
+
+#### 5.2.4 栈溢出检测
+
+**原理**：
+
+- 线程创建时，将整个栈缓冲区填充为 `0xA5`
+- 每次调度切换时，检查栈底起第 8-12 字节（留 8 字节余量）是否仍为 `0xA5A5A5A5`
+- 若该值被修改，说明栈已溢出，打印线程名称和栈信息后进入死循环
+
+**实现**：
+
+```c
+// thread.c: 创建线程时填充整个栈
+memset(stack_addr, 0xA5, stack_size);
+
+// kservice.c: 溢出检测函数，检测到溢出直接打印并死循环
+void thread_stack_overflow_check(const thread_t *thread)
+{
+    if (*(volatile uint32_t *)((uint8_t *)thread->tcb.stack_addr + 8) != 0xA5A5A5A5u) {
+        kprintf("STACK OVERFLOW: thread '%s', stack_addr=%p, stack_size=%lu\r\n",
+                thread->tcb.name, thread->tcb.stack_addr, thread->tcb.stack_size);
+        while (1) {}
+    }
+}
+
+// scheduler.c: 调度时检查
+thread_stack_overflow_check(current);
+```
+
+**调试支持**：
+
+- 通过内存查看栈区域，`0xA5` 表示未使用区域
+- 若栈底第 8-12 字节被覆盖，可快速定位栈溢出问题
+
+#### 5.2.5 线程 API
 
 | 函数               | 说明                   |
 | ------------------ | ---------------------- |
@@ -223,14 +272,14 @@ READY ──调度──> RUNNING ──时间片到/主动让出──> READY
 | `thread_delay()` | 延时指定 tick 数       |
 | `thread_yield()` | 主动让出 CPU           |
 
-### 调度算法
+### 5.3 调度算法
 
-#### 就绪结构
+#### 5.3.1 就绪链表
 
 - **就绪队列数组**：每个优先级维护一个双向链表（FIFO）
 - **优先级位图**：`ready_bitmap` 的每一位对应一个优先级是否有就绪线程
 
-#### 调度流程
+#### 5.3.2 调度流程
 
 定义在 [scheduler.c](file:///d:/STM32_project/rtos_kernel/RTOS/src/scheduler.c)：
 
@@ -241,35 +290,86 @@ READY ──调度──> RUNNING ──时间片到/主动让出──> READY
    - 否则：当前线程放回就绪队列，切换到最高优先级线程
 4. 根据是否在中断上下文调用 `context_switch()` 或 `context_switch_interrupt()`
 
-#### 最高优先级查找
+#### 5.3.3 最高优先级查找
 
 支持两种实现：
 
 - **CLZ 指令**：启用 `CONFIG_READY_BITMAP_USE_CLZ` 时使用 `__builtin_clz`
 - **Nibble 查表法**：默认回退方案，4 位一组查表定位最高位
 
-### 上下文切换
-
-#### 上下文切换的分工
+#### 5.3.4 上下文切换的分工
 
 | 职责            | 核心层                        | 移植层                            |
 | --------------- | ----------------------------- | --------------------------------- |
 | 决定"谁运行"    | `schedule()`                | -                                 |
 | 保存/恢复寄存器 | -                             | 架构相关实现（如 PendSV_Handler） |
 | 首次启动线程    | 调用 `start_first_thread()` | 实现（如 SVC 触发）               |
-| 触发切换        | 调用 `context_switch()`     | 设置切换中断 pending              |
 
-### IPC 通信机制
+### 5.4 线程阻塞与唤醒
+
+**等待队列**：
+
+- 按 `wake_tick` 升序排列的链表
+- 插入时按时间顺序定位，保证到期线程总在链表前端
+- 支持 `WAIT_FOREVER`（永久等待的线程插入队尾）
+
+**阻塞场景**：
+
+- 线程调用延时 API（`thread_delay()`）时加入等待队列
+- 线程等待 IPC 带超时时加入等待队列
+
+定义在 [timer.c](file:///d:/STM32_project/rtos_kernel/RTOS/src/timer.c)：
+
+**唤醒时机**：
+
+1. **系统 tick 中断**：`systick_handler()` 中调用 `wait_thread_wake()` 扫描延时队列，唤醒到期线程
+2. **IPC 释放操作**：`sem_release()`、`mutex_release()` 直接唤醒等待链表头部的线程
+3. **消息队列收发**：`mq_send()` 成功后唤醒等待接收的线程，`mq_recv()` 成功后唤醒等待发送的线程
+4. **事件标志组设置**：`event_set()` 遍历等待链表，唤醒所有满足条件的线程
+
+### 5.5 中断管理
+
+通过 `kernel_obj` 中的 `irq_nesting`（嵌套计数）和 `in_interrupt`（中断标志）两个字段实现API内部自动判断上下文,用户无需显式区分两套API：
+
+- **进入中断 (`irq_enter`)**：在临界区内递增 `irq_nesting` 并设置 `in_interrupt = true`，标记进入中断上下文
+- **退出中断 (`irq_leave`)**：在临界区内递减 `irq_nesting`，当计数归零时设置 `in_interrupt = false`，标记退出所有中断
+- **调度决策**：`is_in_interrupt()` 返回 `in_interrupt` 的值，IPC 阻塞函数根据此值自动判断是否允许阻塞
+- **中断安全**：所有可能阻塞的 IPC 函数（`sem_take`、`mq_send`、`mq_recv`、`event_wait`）内部自动检测中断上下文，若在中断中调用且超时时间不为 0，则触发断言失败;互斥锁api在中断中被调用直接触发断言失败
+- **使用规范**：在板级中断处理程序中，必须在开头调用 `irq_enter()`、结尾调用 `irq_leave()`
+
+**API**：
+
+| 函数                                 | 说明                             |
+| ------------------------------------ | -------------------------------- |
+| `void irq_enter(void)`             | 标记进入中断上下文，递增嵌套计数 |
+| `void irq_leave(void)`             | 标记离开中断上下文，递减嵌套计数 |
+| `uint32_t irq_nesting_level(void)` | 获取当前中断嵌套层级             |
+| `bool is_in_interrupt(void)`       | 判断是否处于中断上下文           |
+
+```c
+// 示例：外设中断处理程序
+void USART1_IRQHandler(void)
+{
+    irq_enter();
+
+    // ... 处理中断 ...
+
+    irq_leave();
+}
+
+// 示例：IPC 函数自动检测中断上下文
+// 线程中调用：可阻塞等待
+mq_send(&mq, &data, 1000);
+
+// 中断中调用：timeout_ms 必须为 0，否则触发断言
+mq_send(&mq, &data, 0);  // 非阻塞，队列满时立即返回 IPC_FULL
+```
+
+### 5.6 IPC 通信机制
 
 定义在 [ipc.c](file:///d:/STM32_project/rtos_kernel/RTOS/src/ipc.c)：
 
-#### 信号量 (Semaphore)
-
-**实现原理**：
-
-信号量由一个计数值和一个等待线程链表组成。`sem_take()` 进入临界区后先检查计数，若 > 0 则直接递减返回；若为 0 则将当前线程加入等待链表，设置 `wake_tick` 为当前 tick + 超时值，从就绪队列移除并插入延时等待队列，然后触发调度。`sem_release()` 检查是否有等待线程，若有则从链表头部取出一个线程，将其状态改为 READY 并放回就绪队列；若没有等待线程则直接递增计数。
-
-**数据结构**：
+#### 5.6.1 信号量 (Semaphore)
 
 ```c
 typedef struct {
@@ -278,13 +378,20 @@ typedef struct {
 } sem_t;
 ```
 
-#### 互斥锁 (Mutex)
-
 **实现原理**：
 
-互斥锁通过 `hold` 字段表示锁定状态（1=空闲，0=已锁定），`owner` 记录当前持有者线程，`original_priority` 保存持有者原始优先级。`mutex_take()` 首次获取时设置 `hold=0`、记录 `owner` 和原始优先级；若同一线程再次获取则直接返回（递归锁）；若被其他线程持有且当前线程优先级更高，则触发**优先级继承**——临时将持有者优先级提升到当前线程优先级，避免优先级反转。超时等待逻辑与信号量相同。`mutex_release()` 首先恢复持有者原始优先级，然后检查是否有等待线程，若有则将锁所有权转移给等待链表头部的线程（更新 `owner` 和 `original_priority`）；若无等待线程则重置 `hold=1`、清空 `owner`。
+- **数据结构**：由计数值和等待线程链表组成
+- **获取信号量 (`sem_take`)**：
+  - 进入临界区后检查计数
+  - 若 `count > 0`：直接递减并返回
+  - 若 `count == 0` 且超时 > 0：检查是否在中断中，若是则触发断言；否则将当前线程加入等待链表，设置 `wake_tick` 为当前 tick + 超时值，从就绪队列移除并插入延时等待队列，触发调度
+  - 若 `count == 0` 且超时 == 0：立即返回 IPC_TIMEOUT
+- **释放信号量 (`sem_release`)**：
+  - 检查是否有等待线程
+  - 若有：从链表头部取出一个线程，状态改为 READY 并放回就绪队列
+  - 若无：直接递增计数
 
-**数据结构**：
+#### 5.6.2 互斥锁 (Mutex)
 
 ```c
 typedef struct {
@@ -295,13 +402,20 @@ typedef struct {
 } mutex_t;
 ```
 
-#### 消息队列 (Message Queue)
-
 **实现原理**：
 
-消息队列基于环形缓冲区实现，由外部提供内存池 `msg_pool`。队列维护 `in_index`（入队索引）、`out_index`（出队索引）和 `used`（已用消息数）。`mq_send()` 在临界区内检查队列是否已满，未满则按 `in_index` 计算写入位置，逐字节拷贝消息数据，更新索引和 `used` 计数，若有等待接收的线程则唤醒一个。队列满且超时 > 0 时，发送线程加入 `wait_send_list` 阻塞等待。`mq_recv()` 逻辑对称，从 `out_index` 读取数据，队列空时发送线程加入 `wait_recv_list` 阻塞。每次发送成功后会检查 `wait_recv_list`，每次接收成功后会检查 `wait_send_list`，实现生产者-消费者自动唤醒。`mq_send_isr()` 和 `mq_recv_isr()` 为中断安全版本，仅执行数据拷贝和索引更新，不阻塞、不调度。
+- **数据结构**：通过 `hold` 字段表示锁定状态，`owner` 记录持有者，`original_priority` 保存原始优先级
+- **获取互斥锁 (`mutex_take`)**：
+  - 首次获取：设置 `hold=0`，记录 `owner` 和原始优先级
+  - 递归获取：同一线程再次获取时直接返回（支持递归锁）
+  - 被其他线程持有：若当前线程优先级更高，触发**优先级继承**——临时将持有者优先级提升到当前线程优先级，避免优先级反转
+  - 超时等待：逻辑与信号量相同，中断中调用带超时版本会触发断言
+- **释放互斥锁 (`mutex_release`)**：
+  - 恢复持有者原始优先级
+  - 检查等待线程：若有，将锁所有权转移给等待链表头部线程（更新 `owner` 和 `original_priority`）
+  - 若无等待线程：重置 `hold=1`，清空 `owner`
 
-**数据结构**：
+#### 5.6.3 消息队列 (Message Queue)
 
 ```c
 typedef struct {
@@ -316,13 +430,25 @@ typedef struct {
 } mq_t;
 ```
 
-#### 事件标志组 (Event)
-
 **实现原理**：
 
-事件标志组使用 32 位 `flags` 字段存储事件状态，每个位代表一个事件。`event_wait()` 先检查事件是否满足：OR 模式（`mode=0`）下 `flags & wait_flags` 非零即满足；AND 模式（`mode=1`）下 `(flags & wait_flags) == wait_flags` 才满足。若已满足则直接返回；否则将等待参数（`event_flags`、`event_mode`、`recved_flags` 指针）保存到当前线程 TCB 中，加入等待链表并阻塞。`event_set()` 使用 `flags |= set_flags` 设置标志位，然后遍历等待链表，对每个线程按其等待模式检查是否满足，满足的线程从链表移除并加入就绪队列，同时将当前 `flags` 值写入线程 TCB 中保存的 `recved_flags` 指针。`event_clear()` 使用 `flags &= ~clear_flags` 清除指定标志位。
+- **数据结构**：基于环形缓冲区实现，由外部提供内存池 `msg_pool`
+- **发送消息 (`mq_send`)**：
+  - 在临界区内检查队列是否已满
+  - 未满：按 `in_index` 计算写入位置，逐字节拷贝消息数据，更新索引和 `used` 计数
+  - 若有等待接收的线程：唤醒一个
+  - 队列满且超时 > 0：检查是否在中断中，若是则触发断言；否则发送线程加入 `wait_send_list` 阻塞等待
+  - 队列满且超时 == 0：立即返回 IPC_FULL
+- **接收消息 (`mq_recv`)**：
+  - 从 `out_index` 读取数据，逻辑与发送对称
+  - 队列空且超时 > 0：检查是否在中断中，若是则触发断言；否则接收线程加入 `wait_recv_list` 阻塞
+  - 队列空且超时 == 0：立即返回 IPC_EMPTY
+- **自动唤醒机制**：
+  - 每次发送成功后检查 `wait_recv_list`
+  - 每次接收成功后检查 `wait_send_list`
+  - 实现生产者-消费者自动唤醒
 
-**数据结构**：
+#### 5.6.4 事件标志组 (Event)
 
 ```c
 typedef struct {
@@ -331,7 +457,24 @@ typedef struct {
 } event_t;
 ```
 
-#### IPC API 及用法
+**实现原理**：
+
+- **数据结构**：使用 32 位 `flags` 字段存储事件状态，每个位代表一个事件
+- **等待事件 (`event_wait`)**：
+  - 先检查事件是否满足
+  - OR 模式（`mode=0`）：`flags & wait_flags` 非零即满足
+  - AND 模式（`mode=1`）：`(flags & wait_flags) == wait_flags` 才满足
+  - 若已满足：直接返回
+  - 若未满足且超时 > 0：检查是否在中断中，若是则触发断言；否则将等待参数保存到当前线程 TCB，加入等待链表并阻塞
+  - 若未满足且超时 == 0：立即返回 IPC_TIMEOUT
+- **设置事件 (`event_set`)**：
+  - 使用 `flags |= set_flags` 设置标志位
+  - 遍历等待链表，对每个线程按其等待模式检查是否满足
+  - 满足的线程：从链表移除并加入就绪队列，将当前 `flags` 值写入线程 TCB 中保存的 `recved_flags` 指针
+- **清除事件 (`event_clear`)**：
+  - 使用 `flags &= ~clear_flags` 清除指定标志位
+
+#### 5.6.5 IPC API 及用法
 
 **信号量 API**：
 
@@ -373,13 +516,11 @@ mutex_release(&mtx);
 
 **消息队列 API**：
 
-| 函数                                                                                | 说明                     |
-| ----------------------------------------------------------------------------------- | ------------------------ |
-| `int32_t mq_init(mq_t *mq, void *msg_pool, uint32_t msg_size, uint32_t max_msgs)` | 初始化消息队列           |
-| `int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms)`                 | 发送消息，队列满时阻塞   |
-| `int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms)`                   | 接收消息，队列空时阻塞   |
-| `int32_t mq_send_isr(mq_t *mq, const void *msg)`                                  | 中断中发送消息（非阻塞） |
-| `int32_t mq_recv_isr(mq_t *mq, void *msg_buf)`                                    | 中断中接收消息（非阻塞） |
+| 函数                                                                                | 说明                   |
+| ----------------------------------------------------------------------------------- | ---------------------- |
+| `int32_t mq_init(mq_t *mq, void *msg_pool, uint32_t msg_size, uint32_t max_msgs)` | 初始化消息队列         |
+| `int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms)`                 | 发送消息，队列满时阻塞 |
+| `int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms)`                   | 接收消息，队列空时阻塞 |
 
 ```c
 // 示例：创建可容纳 10 条 uint32_t 消息的队列
@@ -387,13 +528,17 @@ mq_t mq;
 uint8_t pool[10 * sizeof(uint32_t)];
 mq_init(&mq, pool, sizeof(uint32_t), 10);
 
-// 发送
+// 线程中调用：可阻塞等待
 uint32_t data = 42;
 mq_send(&mq, &data, WAIT_FOREVER);
 
-// 接收
 uint32_t recv;
 mq_recv(&mq, &recv, WAIT_FOREVER);
+
+// 中断中调用：timeout_ms 必须为 0，否则触发断言
+// 队列满/空时立即返回 IPC_FULL/IPC_EMPTY，不阻塞
+mq_send(&mq, &data, 0);
+mq_recv(&mq, &recv, 0);
 ```
 
 **事件标志组 API**：
@@ -421,71 +566,9 @@ event_wait(&evt, 0x03, 1, WAIT_FOREVER, &recved);
 event_set(&evt, 0x01);
 ```
 
-### 中断管理
+## 六、STM32 移植与内核功能验证
 
-**实现原理**：
-
-中断管理通过 `kernel_state` 中的 `irq_nesting`（嵌套计数）和 `in_interrupt`（中断标志）两个字段实现。`irq_enter()` 在临界区内递增 `irq_nesting` 并设置 `in_interrupt = true`，标记进入中断上下文。`irq_leave()` 在临界区内递减 `irq_nesting`，当计数归零时设置 `in_interrupt = false`，标记退出所有中断。`is_in_interrupt()` 直接返回 `in_interrupt` 的值，调度器 `schedule()` 根据此值决定调用 `context_switch()`（线程上下文）还是 `context_switch_interrupt()`（中断上下文）。在板级中断处理程序中，必须在开头调用 `irq_enter()`、结尾调用 `irq_leave()`，例如 `SysTick_Handler` 中包裹 `systick_handler()` 的调用。
-
-#### 中断管理 API 及用法
-
-| 函数                                 | 说明                             |
-| ------------------------------------ | -------------------------------- |
-| `void irq_enter(void)`             | 标记进入中断上下文，递增嵌套计数 |
-| `void irq_leave(void)`             | 标记离开中断上下文，递减嵌套计数 |
-| `uint32_t irq_nesting_level(void)` | 获取当前中断嵌套层级             |
-| `bool is_in_interrupt(void)`       | 判断是否处于中断上下文           |
-
-```c
-// 示例：外设中断处理程序
-void USART1_IRQHandler(void)
-{
-    irq_enter();
-
-    // ... 处理中断 ...
-
-    irq_leave();
-}
-
-// 示例：根据上下文选择不同 API
-if (is_in_interrupt()) {
-    mq_send_isr(&mq, &data);  // 中断中使用非阻塞版本
-} else {
-    mq_send(&mq, &data, WAIT_FOREVER);  // 线程中使用阻塞版本
-}
-```
-
-### 系统节拍与延时
-
-定义在 [timer.c](file:///d:/STM32_project/rtos_kernel/RTOS/src/timer.c)：
-
-#### SysTick 处理流程
-
-```
-SysTick_Handler (板级):
-    irq_enter()
-    HAL_IncTick()          // HAL 库 tick 更新
-    systick_handler()      // 内核 tick 处理
-    irq_leave()
-```
-
-#### `systick_handler()` 核心逻辑
-
-1. `tick_counter++`
-2. 调用 `wait_thread_wake()` 扫描延时队列，唤醒到期线程
-3. 唤醒的线程从 BLOCKED 转为 READY 并加入就绪队列
-
-#### 延时队列
-
-- 按 `wake_tick` 升序排列的链表
-- 插入时按时间顺序定位，保证到期线程总在链表前端
-- 支持 `WAIT_FOREVER`（永久等待的线程插入队尾）
-
----
-
-## STM32 移植实现
-
-### 硬件平台
+### 6.1 硬件平台
 
 | 项目     | 值                         |
 | -------- | -------------------------- |
@@ -497,7 +580,7 @@ SysTick_Handler (板级):
 | 编译器   | arm-none-eabi-gcc (GCC)    |
 | 系统节拍 | 1000 Hz (1ms)              |
 
-### 移植层文件
+### 6.2 移植层文件
 
 | 文件                                                                                        | 职责                                                  |
 | ------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
@@ -507,12 +590,62 @@ SysTick_Handler (板级):
 | [startup.s](file:///d:/STM32_project/rtos_kernel/RTOS/mculib/cortex-m/stm32f103cbt6/startup.s) | 向量表、复位入口、初始 MSP                            |
 | [link.ld](file:///d:/STM32_project/rtos_kernel/RTOS/mculib/cortex-m/stm32f103cbt6/link.ld)     | 链接脚本（FLASH/SRAM 段布局）                         |
 
-### PendSV 上下文切换
+### 6.3 核心 API 实现
 
-#### 触发机制
+#### 6.3.1 开关中断与嵌套保护
 
 ```c
-// cpuport.c
+// interrupt_disable: 关中断，返回当前 PRIMASK 状态
+interrupt_disable:
+    MRS     R0, PRIMASK    // 读取当前 PRIMASK 到 R0
+    CPSID   I              // 关中断
+    BX      LR
+
+// interrupt_enable: 恢复之前保存的 PRIMASK 状态
+interrupt_enable:
+    MSR     PRIMASK, R0    // 恢复 PRIMASK
+    BX      LR
+```
+
+**嵌套保护原理**：
+
+- Cortex-M 通过 `PRIMASK` 寄存器控制中断开关（1=关中断，0=开中断）
+- `interrupt_disable()` 先读取当前 `PRIMASK` 值再关中断，返回该值
+- `interrupt_enable()` 接收之前保存的值并写回 `PRIMASK`
+- 嵌套调用时，每次 `interrupt_disable()` 都会保存当前状态，只有最外层调用返回的状态值才会真正恢复中断
+- 这种设计保证了临界区的正确嵌套：内层关中断不会影响外层的恢复操作
+
+#### 6.3.2 首次启动线程 (SVC)
+
+```asm
+// context_gcc.s
+start_first_thread:
+    cmp r0, #0        // 检查参数是否为 NULL
+    beq 1f
+    svc 0             // 触发 SVC 异常
+1:
+    bx lr
+
+SVC_Handler:
+    bl port_load_sp          // 从 to->tcb.sp 加载栈指针到 r0
+    ldmia r0!, {r4-r11}      // 恢复 R4-R11
+    msr psp, r0              // 设置 PSP 指向异常帧位置
+    ldr r0, =0xFFFFFFFD      // EXC_RETURN: 返回线程模式，使用 PSP
+    bx r0                    // 异常返回，硬件自动弹出 xPSR..R0 并跳转到 PC
+```
+
+**工作流程**：
+
+1. 内核调用 `start_first_thread()` 触发 `SVC` 异常
+2. 进入 `SVC_Handler`，从首个线程的 `tcb.sp` 加载栈指针
+3. 恢复 R4-R11 寄存器，设置 PSP
+4. 使用 `EXC_RETURN` (0xFFFFFFFD) 返回线程模式，硬件自动弹出初始栈帧中的 xPSR、PC 等寄存器
+5. 线程开始执行入口函数
+
+#### 6.3.3 PendSV 上下文切换
+
+```c
+// cpuport.c 中触发 PendSV
 void context_switch(thread_t *from, thread_t *to) {
     port_switch_from = from;
     port_switch_to = to;
@@ -522,13 +655,49 @@ void context_switch(thread_t *from, thread_t *to) {
 }
 ```
 
-#### 优先级配置
+**PendSV_Handler 实现**：
+
+```asm
+PendSV_Handler:
+    CPSID   I                   // 禁止中断
+    push {lr}                   // 保存 EXC_RETURN 到 MSP
+
+    mrs r0, psp                 // 读取当前 PSP
+    stmdb r0!, {r4-r11}         // 保存 R4-R11 到线程栈
+
+    // 保存旧线程的 SP
+    mov r1, r0
+    mov r0, r2                  // r0 = port_switch_from
+    bl port_store_sp
+
+    // 加载新线程的 SP
+    ldr r2, [r3]                // r2 = port_switch_to
+    mov r0, r2
+    bl port_load_sp             // r0 = new_sp
+
+    ldmia r0!, {r4-r11}         // 恢复 R4-R11
+    msr psp, r0                 // 更新 PSP
+
+    pop {lr}
+    CPSIE   I                   // 允许中断
+    bx lr                       // 异常返回，硬件弹出 xPSR..R0
+```
+
+**工作流程**：
+
+1. 调度器调用 `context_switch()` 记录 `from`/`to` 并触发 PendSV
+2. PendSV 以**最低异常优先级**运行，确保所有中断处理完成后才执行
+3. 保存旧线程的 R4-R11 和 PSP 到 `from->tcb.sp`
+4. 从 `to->tcb.sp` 加载新线程的 SP，恢复 R4-R11
+5. 更新 PSP，通过异常返回切换到新线程
+
+**优先级配置**：
 
 - PendSV 配置为**最低优先级**，确保所有中断处理完成后才执行上下文切换
 - SysTick 配置为低优先级（高于 PendSV）
 - 外设中断可配置为更高优先级
 
-### SysTick 节拍源
+### 6.4 SysTick 节拍源
 
 在 [board.c](file:///d:/STM32_project/rtos_kernel/RTOS/mculib/cortex-m/stm32f103cbt6/board.c#L48-L72) 中重定义 `HAL_InitTick()`：
 
@@ -540,19 +709,37 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority) {
 }
 ```
 
-### 板级初始化
+### 6.5 板级初始化
 
 `board_init()` 执行顺序：
 
 1. `SystemClock_Config()`：配置 HSE + PLL → 72 MHz
 2. `HAL_Init()`：初始化 HAL 库（同时调用 `HAL_InitTick()` 配置 SysTick）
-3. `uart1_init()`：初始化 UART1 用于调试输出
+3. `uart1_init()`：初始化 UART1 用于控制台输出
+
+### 6.6 RTOS 功能验证与测试
+
+在 STM32 平台上，通过 `main.c` 中的测试函数（`test1`、`test2`...）对 RTOS 各项功能进行验证和测试。
+
+**测试覆盖范围**：
+
+- **线程调度**：优先级调度、时间片轮转、抢占机制
+- **同步机制**：信号量、互斥锁（含优先级继承验证）
+- **通信机制**：消息队列收发、事件标志组 OR/AND 模式
+- **中断管理**：中断嵌套、中断与线程间 IPC 交互
+- **延时功能**：线程延时、超时唤醒
+
+**测试结果**：
+
+测试截图和日志保存在 `test_result/` 目录下，包含各测试用例的实际运行输出。
+
+> **注意**：此部分测试仍在进行中，后续会持续补充更多测试用例和验证结果。
 
 ---
 
-## 移植指南
+## 七、移植指南
 
-### 移植步骤
+### 7.1 移植步骤
 
 ```
 1. 在 mculib/ 下创建新架构目录 (如 mculib/risc-v/)
@@ -562,7 +749,7 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority) {
 5. 配置 CMakeLists.txt 添加新架构源文件
 ```
 
-### Port 层 API 清单
+### 7.2 Port 层 API 清单
 
 定义在 [cpuport.h](file:///d:/STM32_project/rtos_kernel/RTOS/include/cpuport.h)：
 
@@ -576,7 +763,7 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority) {
 | `context_switch_interrupt` | `void context_switch_interrupt(thread_t *from, thread_t *to)` | 中断中发起切换             |
 | `board_init`               | `void board_init(void)`                                       | 板级初始化                 |
 
-### 移植检查清单
+### 7.3 移植检查清单
 
 - [ ] **工具链**：交叉编译器可用，支持目标架构汇编
 - [ ] **向量表**：提供复位入口、异常向量表、初始 MSP
@@ -589,15 +776,15 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority) {
 
 ---
 
-## 构建方法
+## 八、构建方法
 
-### 环境要求
+### 8.1 环境要求
 
 - CMake >= 3.22
 - arm-none-eabi-gcc 工具链
 - GNU Make 或 Ninja
 
-### 构建命令
+### 8.2 构建命令
 
 ```bash
 # 使用 CMake 预设（推荐）
@@ -610,7 +797,7 @@ cmake -S . -B build -G "MinGW Makefiles" \
 cmake --build build
 ```
 
-### 构建产物
+### 8.3 构建产物
 
 | 文件                              | 说明            |
 | --------------------------------- | --------------- |
@@ -621,7 +808,7 @@ cmake --build build
 
 ---
 
-## 配置选项
+## 九、配置选项
 
 定义在 [config.h](file:///d:/STM32_project/rtos_kernel/RTOS/include/config.h)：
 
@@ -637,9 +824,9 @@ cmake --build build
 
 ---
 
-## 使用示例
+## 十、使用示例
 
-### 创建线程
+### 10.1 创建线程
 
 ```c
 static thread_t my_thread;
@@ -653,10 +840,10 @@ void my_task(void *arg) {
 }
 
 // 初始化
-thread_init(&my_thread, "my_task", my_task, NULL, 3, my_stack, sizeof(my_stack));
+thread_init(&my_thread, "my_task", my_task, NULL, 3, my_stack, 512);
 ```
 
-### 使用信号量
+### 10.2 使用信号量
 
 ```c
 static sem_t my_sem;
@@ -671,7 +858,7 @@ sem_take(&my_sem, WAIT_FOREVER);
 sem_release(&my_sem);
 ```
 
-### 使用消息队列
+### 10.3 使用消息队列
 
 ```c
 static mq_t my_mq;
@@ -689,7 +876,7 @@ uint32_t recv_data;
 mq_recv(&my_mq, &recv_data, WAIT_FOREVER);
 ```
 
-### 使用事件标志组
+### 10.4 使用事件标志组
 
 ```c
 static event_t my_event;
@@ -710,6 +897,6 @@ event_set(&my_event, 0x01);
 
 ---
 
-## 许可证
+## 十一、许可证
 
 本项目为个人学习研究用途。

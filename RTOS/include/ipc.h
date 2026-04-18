@@ -25,10 +25,6 @@ int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms);
 
 int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms);
 
-int32_t mq_send_isr(mq_t *mq, const void *msg);
-
-int32_t mq_recv_isr(mq_t *mq, void *msg_buf);
-
 void event_init(event_t *event);
 
 int32_t event_wait(event_t *event, uint32_t wait_flags, uint8_t mode, uint32_t timeout_ms, uint32_t *recved_flags);

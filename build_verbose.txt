@@ -1,0 +1,6 @@
+﻿Change Dir: 'D:/STM32_project/rtos_kernel/build'
+
+Run Build Command(s): D:/STM32CubeCLT_1.19.0/CMake/bin/cmake.exe -E env VERBOSE=1 C:/Users/xuzihan/AppData/Local/Microsoft/WinGet/Links/make.exe -f Makefile stm32
+D:/STM32CubeCLT_1.19.0/CMake/bin/cmake.exe -P D:/STM32_project/rtos_kernel/build/CMakeFiles/VerifyGlobs.cmake
+D:/STM32CubeCLT_1.19.0/CMake/bin/cmake.exe -SD:/STM32_project/rtos_kernel -BD:/STM32_project/rtos_kernel/build --check-build-system CMakeFiles/Makefile.cmake 0
+Re-run cmake file: Makefile older than: D:/STM32_project/rtos_kernel/CMakeLists.txt

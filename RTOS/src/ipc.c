@@ -44,6 +44,9 @@ int32_t sem_take(sem_t *sem, uint32_t timeout_ms)
         return IPC_OK;
     }
 
+    /* 在中断中且需要等待，断言失败 */
+    ASSERT(!(is_in_interrupt() && timeout_ms != 0));
+
     /* 超时为 0，不等待直接返回 */
     if (timeout_ms == 0) {
         interrupt_enable(level);
@@ -63,7 +66,7 @@ int32_t sem_take(sem_t *sem, uint32_t timeout_ms)
     current->tcb.wake_tick = get_tick() + timeout_ms;
 
     /* 从就绪队列移除 */
-    ready_list_pop(&kernel_state.ready_lists[current->tcb.priority], current->tcb.priority);
+    ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
 
     /* 加入等待线程管理链表 */
     wait_thread_insert(current);
@@ -101,7 +104,7 @@ int32_t sem_release(sem_t *sem)
         thread->tcb.state = THREAD_READY;
 
         /* 加入就绪队列 */
-        ready_list_push(&kernel_state.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
+        ready_list_push(&kernel_obj.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
         interrupt_enable(level);
 
         schedule();
@@ -167,6 +170,9 @@ int32_t mutex_take(mutex_t *mutex, uint32_t timeout_ms)
         mutex->owner->tcb.priority = current->tcb.priority; 
     }
 
+    /* 在中断中且需要等待，断言失败 */
+    ASSERT(!(is_in_interrupt() && timeout_ms != 0));
+
     /* 超时为 0，不等待直接返回 */
     if (timeout_ms == 0) {
         interrupt_enable(level);
@@ -183,7 +189,7 @@ int32_t mutex_take(mutex_t *mutex, uint32_t timeout_ms)
     current->tcb.wake_tick = get_tick() + timeout_ms;
 
     /* 从就绪队列移除 */
-    ready_list_pop(&kernel_state.ready_lists[current->tcb.priority], current->tcb.priority);
+    ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
 
     /* 加入等待线程管理链表 */
     wait_thread_insert(current);
@@ -209,6 +215,7 @@ int32_t mutex_release(mutex_t *mutex)
     ASSERT(mutex != NULL);
     ASSERT(mutex->owner != NULL);
     ASSERT(mutex->owner == get_current_thread());
+    ASSERT(!is_in_interrupt());
 
     level = interrupt_disable();
 
@@ -226,7 +233,7 @@ int32_t mutex_release(mutex_t *mutex)
         thread->tcb.state = THREAD_READY;
 
         /* 加入就绪队列 */
-        ready_list_push(&kernel_state.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
+        ready_list_push(&kernel_obj.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
 
         /* 转移锁所有权 */
         mutex->owner = thread;
@@ -279,7 +286,7 @@ int32_t mq_init(mq_t *mq, void *msg_pool, uint32_t msg_size, uint32_t max_msgs)
  * @param mq 消息队列对象指针。
  * @param msg 待发送消息的数据指针。
  * @param timeout_ms 超时时间（毫秒），0 表示不等待直接返回。
- * @return IPC_OK 发送成功；IPC_ERROR 参数错误；IPC_FULL 队列满且超时为 0。
+ * @return IPC_OK 发送成功；IPC_ERROR 参数错误；IPC_FULL 队列满且超时为 0 或在中断中。
  */
 int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms)
 {
@@ -311,7 +318,7 @@ int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms)
             current = CONTAINER_OF(node, thread_t, ipc_list);
             list_remove(&current->ipc_list);
             current->tcb.state = THREAD_READY;
-            ready_list_push(&kernel_state.ready_lists[current->tcb.priority], current, current->tcb.priority);
+            ready_list_push(&kernel_obj.ready_lists[current->tcb.priority], current, current->tcb.priority);
             interrupt_enable(level);
             schedule();
         } else {
@@ -319,6 +326,9 @@ int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms)
         }
         return IPC_OK;
     }
+
+    /* 在中断中且需要等待，断言失败 */
+    ASSERT(!(is_in_interrupt() && timeout_ms != 0));
 
     /* 超时为 0，不等待直接返回 */
     if (timeout_ms == 0) {
@@ -339,7 +349,7 @@ int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms)
     current->tcb.wake_tick = get_tick() + timeout_ms;
 
     /* 从就绪队列移除 */
-    ready_list_pop(&kernel_state.ready_lists[current->tcb.priority], current->tcb.priority);
+    ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
 
     /* 加入等待线程管理链表 */
     wait_thread_insert(current);
@@ -356,7 +366,7 @@ int32_t mq_send(mq_t *mq, const void *msg, uint32_t timeout_ms)
  * @param mq 消息队列对象指针。
  * @param msg_buf 接收消息的缓冲区指针。
  * @param timeout_ms 超时时间（毫秒），0 表示不等待直接返回。
- * @return IPC_OK 接收成功；IPC_ERROR 参数错误；IPC_EMPTY 队列空且超时为 0。
+ * @return IPC_OK 接收成功；IPC_ERROR 参数错误；IPC_EMPTY 队列空且超时为 0 或在中断中。
  */
 int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms)
 {
@@ -388,7 +398,7 @@ int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms)
             current = CONTAINER_OF(node, thread_t, ipc_list);
             list_remove(&current->ipc_list);
             current->tcb.state = THREAD_READY;
-            ready_list_push(&kernel_state.ready_lists[current->tcb.priority], current, current->tcb.priority);
+            ready_list_push(&kernel_obj.ready_lists[current->tcb.priority], current, current->tcb.priority);
             interrupt_enable(level);
             schedule();
         } else {
@@ -396,6 +406,9 @@ int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms)
         }
         return IPC_OK;
     }
+
+    /* 在中断中且需要等待，断言失败 */
+    ASSERT(!(is_in_interrupt() && timeout_ms != 0));
 
     /* 超时为 0，不等待直接返回 */
     if (timeout_ms == 0) {
@@ -416,7 +429,7 @@ int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms)
     current->tcb.wake_tick = get_tick() + timeout_ms;
 
     /* 从就绪队列移除 */
-    ready_list_pop(&kernel_state.ready_lists[current->tcb.priority], current->tcb.priority);
+    ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
 
     /* 加入等待线程管理链表 */
     wait_thread_insert(current);
@@ -425,80 +438,6 @@ int32_t mq_recv(mq_t *mq, void *msg_buf, uint32_t timeout_ms)
 
     schedule();
 
-    return IPC_OK;
-}
-
-/**
- * @brief 中断服务例程中发送消息（非阻塞）。
- * @param mq 消息队列对象指针。
- * @param msg 待发送消息的数据指针。
- * @return IPC_OK 发送成功；IPC_ERROR 参数错误；IPC_FULL 队列满。
- */
-int32_t mq_send_isr(mq_t *mq, const void *msg)
-{
-    uint8_t *dst;
-    uint32_t i;
-    uint8_t level;
-
-    ASSERT(mq != NULL);
-    ASSERT(msg != NULL);
-
-    level = interrupt_disable();
-
-    /* 队列满，返回错误 */
-    if (mq->used >= mq->max_msgs) {
-        interrupt_enable(level);
-        return IPC_FULL;
-    }
-
-    /* 计算写入位置并拷贝数据 */
-    dst = (uint8_t *)mq->msg_pool + (mq->in_index * mq->msg_size);
-    for (i = 0; i < mq->msg_size; ++i) {
-        dst[i] = ((const uint8_t *)msg)[i];
-    }
-
-    /* 更新入队索引和已用数量 */
-    mq->in_index = (mq->in_index + 1) % mq->max_msgs;
-    ++mq->used;
-
-    interrupt_enable(level);
-    return IPC_OK;
-}
-
-/**
- * @brief 中断服务例程中接收消息（非阻塞）。
- * @param mq 消息队列对象指针。
- * @param msg_buf 接收消息的缓冲区指针。
- * @return IPC_OK 接收成功；IPC_ERROR 参数错误；IPC_EMPTY 队列空。
- */
-int32_t mq_recv_isr(mq_t *mq, void *msg_buf)
-{
-    const uint8_t *src;
-    uint32_t i;
-    uint8_t level;
-
-    ASSERT(mq != NULL);
-    ASSERT(msg_buf != NULL);
-
-    level = interrupt_disable();
-
-    /* 队列空，返回错误 */
-    if (mq->used == 0) {
-        interrupt_enable(level);
-        return IPC_EMPTY;
-    }
-
-    /* 计算读取位置并拷贝数据 */
-    src = (const uint8_t *)mq->msg_pool + (mq->out_index * mq->msg_size);
-    for (i = 0; i < mq->msg_size; ++i) {
-        ((uint8_t *)msg_buf)[i] = src[i];
-    }
-
-    /* 更新出队索引和已用数量 */
-    mq->out_index = (mq->out_index + 1) % mq->max_msgs;
-    --mq->used;
-
-    interrupt_enable(level);
     return IPC_OK;
 }
 
@@ -555,6 +494,9 @@ int32_t event_wait(event_t *event, uint32_t wait_flags, uint8_t mode, uint32_t t
         return IPC_OK;
     }
 
+    /* 在中断中且需要等待，断言失败 */
+    ASSERT(!(is_in_interrupt() && timeout_ms != 0));
+
     /* 超时为 0，不等待直接返回 */
     if (timeout_ms == 0) {
         interrupt_enable(level);
@@ -579,7 +521,7 @@ int32_t event_wait(event_t *event, uint32_t wait_flags, uint8_t mode, uint32_t t
     current->tcb.wake_tick = get_tick() + timeout_ms;
 
     /* 从就绪队列移除 */
-    ready_list_pop(&kernel_state.ready_lists[current->tcb.priority], current->tcb.priority);
+    ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
 
     /* 加入等待线程管理链表 */
     wait_thread_insert(current);
@@ -638,7 +580,7 @@ int32_t event_set(event_t *event, uint32_t set_flags)
             thread->tcb.state = THREAD_READY;
 
             /* 加入就绪队列 */
-            ready_list_push(&kernel_state.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
+            ready_list_push(&kernel_obj.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
             need_schedule = true;
         }
     }

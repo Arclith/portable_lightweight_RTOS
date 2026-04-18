@@ -4,7 +4,7 @@
 
 #include "kernel.h"
 
-kernel_state_t kernel_state;
+kernel_obj_t kernel_obj;
 
 
 /**
@@ -13,10 +13,10 @@ kernel_state_t kernel_state;
 void lists_init(void)
 {
     for (uint32_t p = 0; p < CONFIG_MAX_PRIORITIES; ++p) {
-        list_init(&kernel_state.ready_lists[p].head);
+        list_init(&kernel_obj.ready_lists[p].head);
     }
 
-    list_init(&kernel_state.wait_threads_list.head);
+    list_init(&kernel_obj.wait_threads_list.head);
 }
 
 /**
@@ -24,7 +24,7 @@ void lists_init(void)
  */
 void init_kernel(void)
 {
-  //  memset(&kernel_state, 0, sizeof(kernel_state));
+  //  memset(&kernel_obj, 0, sizeof(kernel_obj));
     lists_init();
 }
 
@@ -70,7 +70,7 @@ void startup(void)
  */
 uint32_t thread_count(void)
 {
-    return kernel_state.thread_counter;
+    return kernel_obj.thread_counter;
 }
 
 /**
@@ -79,7 +79,7 @@ uint32_t thread_count(void)
  */
 thread_t *get_current_thread(void)
 {
-    return kernel_state.current_thread;
+    return kernel_obj.current_thread;
 }
 
 
@@ -91,7 +91,7 @@ thread_t *get_current_thread(void)
  */
 uint32_t get_tick(void)
 {
-    return kernel_state.tick_counter;
+    return kernel_obj.tick_counter;
 }
 
 
@@ -101,7 +101,7 @@ uint32_t get_tick(void)
  */
 bool is_in_interrupt(void)
 {
-    return kernel_state.in_interrupt;
+    return kernel_obj.in_interrupt;
 }
 
 
@@ -136,5 +136,24 @@ void assert_failed(const char *file, uint32_t line, const char *expr)
     (void)level;
 
     while (1) {
+    }
+}
+
+/**
+ * @brief 检查线程栈是否发生溢出。
+ * @param thread 待检查的线程。
+ * @return false 正常,。
+ */
+void thread_stack_overflow_check(const thread_t *thread)
+{
+    if (thread == NULL) {
+        return ;
+    }
+
+    if (*(volatile uint32_t *)((uint8_t *)thread->tcb.stack_addr + 8) != 0xA5A5A5A5u) {
+        kprintf("STACK OVERFLOW: thread '%s', stack_addr=%p, stack_size=%lu\r\n",
+                thread->tcb.name, thread->tcb.stack_addr, (unsigned long)thread->tcb.stack_size);
+        while(1) {
+        };
     }
 }

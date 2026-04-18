@@ -98,9 +98,9 @@ typedef struct {
     uint32_t irq_nesting;           /* 中断嵌套计数 */
     bool in_interrupt;              /* 标记当前是否在中断上下文 */
     bool kernel_started;            /* 标记调度器/内核是否已启动 */
-} kernel_state_t;
+} kernel_obj_t;
 
-extern kernel_state_t kernel_state;
+extern kernel_obj_t kernel_obj;
 
 
 #define CONTAINER_OF(ptr, type, member) \

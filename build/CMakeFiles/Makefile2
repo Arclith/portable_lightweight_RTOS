@@ -135,8 +135,8 @@ CMakeFiles/stm32_objs.dir/clean:
 # Target rules for target CMakeFiles/stm32.dir
 
 # All Build rule for target.
-CMakeFiles/stm32.dir/all: CMakeFiles/rtos.dir/all
 CMakeFiles/stm32.dir/all: CMakeFiles/stm32_objs.dir/all
+CMakeFiles/stm32.dir/all: CMakeFiles/rtos.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/stm32.dir/build.make CMakeFiles/stm32.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/stm32.dir/build.make CMakeFiles/stm32.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:/STM32_project/rtos_kernel/build/CMakeFiles --progress-num=9 "Built target stm32"

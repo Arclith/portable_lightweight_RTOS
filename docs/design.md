@@ -48,7 +48,7 @@ typedef struct {
     uint32_t irq_nesting;           /* 中断嵌套计数 */
     bool in_interrupt;              /* 是否处于中断 */
     bool kernel_started;            /* 调度器是否已启动 */
-} kernel_state_t;
+} kernel_obj_t;
 ```
 
 设计要点：

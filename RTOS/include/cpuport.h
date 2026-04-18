@@ -19,7 +19,7 @@ uint8_t interrupt_disable(void);
 
 
 /**
- * @brief 板级初始化钩子（时钟、内存、基础外设）。
+ * @brief 板级初始化（时钟、内存、基础外设）。
  */
 void board_init(void);
 

@@ -19,7 +19,7 @@ static inline uint32_t ready_bitmap_valid_mask(void)
  */
 static inline void ready_bitmap_set(uint8_t priority)
 {
-    kernel_state.ready_bitmap |= (1u << (priority));
+    kernel_obj.ready_bitmap |= (1u << (priority));
 }
 
 /**
@@ -30,7 +30,7 @@ static inline void ready_bitmap_set(uint8_t priority)
 static inline void ready_bitmap_clear_if_empty(uint8_t priority, const ready_list_t *list)
 {
     if (list_is_empty(&list->head)) {
-        kernel_state.ready_bitmap &= ~(1u << priority);
+        kernel_obj.ready_bitmap &= ~(1u << priority);
     }
 }
 
@@ -84,7 +84,7 @@ thread_t *ready_list_top(ready_list_t *list)
  */
 uint8_t highest_ready_priority(void)
 {
-    uint32_t bitmap = kernel_state.ready_bitmap & ready_bitmap_valid_mask();
+    uint32_t bitmap = kernel_obj.ready_bitmap & ready_bitmap_valid_mask();
 
     if (bitmap == 0u) {
         return -1;
@@ -144,14 +144,17 @@ void schedule(void)
     if (current == NULL) {
         
         /* 获取最高优先级的线程作为第一个运行的线程 */
-        thread = ready_list_top(&kernel_state.ready_lists[prio]);
+        thread = ready_list_top(&kernel_obj.ready_lists[prio]);
         thread->tcb.state = THREAD_RUNNING;
-        kernel_state.current_thread = thread;
+        kernel_obj.current_thread = thread;
  
     interrupt_enable(level);
     start_first_thread(thread);
     return; 
     }
+
+    /* 检查当前线程栈是否溢出 */
+    thread_stack_overflow_check(current);
 
 
     /*如果当前线程的优先级高于或等于就绪链表中最高优先级线程的优先级，则返回*/
@@ -161,18 +164,18 @@ void schedule(void)
     }
     
     /*从就绪链表中获取最高优先级线程*/
-    thread = ready_list_top(&kernel_state.ready_lists[prio]);
+    thread = ready_list_top(&kernel_obj.ready_lists[prio]);
     thread->tcb.state = THREAD_RUNNING;
 
     /*将当前线程加入就绪链表*/
     if (current->tcb.state == THREAD_RUNNING) {
         current->tcb.state = THREAD_READY;
-        ready_list_pop(&kernel_state.ready_lists[current->tcb.priority], current->tcb.priority);
-        ready_list_push(&kernel_state.ready_lists[current->tcb.priority],
+        ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
+        ready_list_push(&kernel_obj.ready_lists[current->tcb.priority],
                         current,
                         current->tcb.priority);
     }
-    kernel_state.current_thread = thread;
+    kernel_obj.current_thread = thread;
 
     /*执行上下文切换*/
     if (is_in_interrupt()) {

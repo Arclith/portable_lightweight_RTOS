@@ -7,7 +7,7 @@ void systick_handler(void)
 {
     uint8_t level;
     level = interrupt_disable();
-    ++kernel_state.tick_counter;
+    ++kernel_obj.tick_counter;
     wait_thread_wake();
     interrupt_enable(level);
 }
@@ -23,12 +23,12 @@ void wait_thread_insert(thread_t *thread)
     thread_t *cursor;
 
     /* 如果队列为空，或者是需要永久等待的线程，直接插入到队尾 */
-    if (list_is_empty(&kernel_state.wait_threads_list.head) || thread->tcb.wake_tick == WAIT_FOREVER) {
-        list_push_back(&kernel_state.wait_threads_list.head, &thread->list);
+    if (list_is_empty(&kernel_obj.wait_threads_list.head) || thread->tcb.wake_tick == WAIT_FOREVER) {
+        list_push_back(&kernel_obj.wait_threads_list.head, &thread->list);
         return;
     }
 
-    LIST_FOR_EACH(pos, &kernel_state.wait_threads_list.head)
+    LIST_FOR_EACH(pos, &kernel_obj.wait_threads_list.head)
     {
         cursor = CONTAINER_OF(pos, thread_t, list);
         if (thread->tcb.wake_tick < cursor->tcb.wake_tick) {
@@ -37,7 +37,7 @@ void wait_thread_insert(thread_t *thread)
         }
     }
 
-    list_push_back(&kernel_state.wait_threads_list.head, &thread->list);
+    list_push_back(&kernel_obj.wait_threads_list.head, &thread->list);
 }
 
 /**
@@ -49,7 +49,7 @@ void wait_thread_wake(void)
     list_t *tmp;
     thread_t *thread;
 
-    LIST_FOR_EACH_SAFE(pos, tmp, &kernel_state.wait_threads_list.head)
+    LIST_FOR_EACH_SAFE(pos, tmp, &kernel_obj.wait_threads_list.head)
     {
         thread = CONTAINER_OF(pos, thread_t, list);
 
@@ -59,7 +59,7 @@ void wait_thread_wake(void)
         }else{
             list_remove(&thread->list);
             thread->tcb.state = THREAD_READY;
-            ready_list_push(&kernel_state.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
+            ready_list_push(&kernel_obj.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
             schedule();
         }
     }

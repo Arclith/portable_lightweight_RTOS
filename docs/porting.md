@@ -37,7 +37,7 @@
 2. 向量表 / startup：提供复位入口、向量表与初始堆栈指针；
 3. 链接脚本：FLASH/SRAM、堆栈、data/bss 段正确放置；
 4. port API：实现 `cpuport.h` 中所有声明并保证签名与语义；
-5. tick 源：选择与实现 SysTick（或架构等价），并在 tick 中维护 `kernel_state.tick_counter` 与唤醒逻辑；
+5. tick 源：选择与实现 SysTick（或架构等价），并在 tick 中维护 `kernel_obj.tick_counter` 与唤醒逻辑；
 6. 中断优先级：设置 PendSV 最低优先级，并检查平台对优先级的位域与分组；
 7. 栈对齐：确保 `port_stack_init` 构造的初始 SP 满足 ABI（例如 Cortex-M 要求 8 字节对齐）；
 8. 原子性：实现 `interrupt_disable/enable` 以保证对就绪链表与位图的并发保护；
@@ -53,7 +53,7 @@
    - 恢复 `to->tcb.sp`，恢复寄存器并返回到线程上下文；
 
 在中断上下文（例如 SysTick_Handler）触发切换时：
-   - 内核调用 `context_switch_interrupt(from,to)`，该函数通常设置 PendSV pending 并在需要时把 `kernel_state.current_thread` 更新为 `to`；
+   - 内核调用 `context_switch_interrupt(from,to)`，该函数通常设置 PendSV pending 并在需要时把 `kernel_obj.current_thread` 更新为 `to`；
    - PendSV Handler 中完成上面的寄存器保存/恢复步骤。
 
 ---

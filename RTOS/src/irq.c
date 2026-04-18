@@ -7,8 +7,8 @@ void irq_enter(void)
 {
     uint8_t level;
     level = interrupt_disable();
-    ++kernel_state.irq_nesting;
-    kernel_state.in_interrupt = true;
+    ++kernel_obj.irq_nesting;
+    kernel_obj.in_interrupt = true;
     interrupt_enable(level);
 }
 
@@ -19,10 +19,10 @@ void irq_leave(void)
 {
     uint8_t level;
     level = interrupt_disable();
-    if (kernel_state.irq_nesting > 0u) {
-        --kernel_state.irq_nesting;
-        if (kernel_state.irq_nesting == 0u) {
-            kernel_state.in_interrupt = false;
+    if (kernel_obj.irq_nesting > 0u) {
+        --kernel_obj.irq_nesting;
+        if (kernel_obj.irq_nesting == 0u) {
+            kernel_obj.in_interrupt = false;
         }
     }
     interrupt_enable(level);
@@ -34,5 +34,5 @@ void irq_leave(void)
  */
 uint32_t irq_nesting_level(void)
 {
-    return kernel_state.irq_nesting;
+    return kernel_obj.irq_nesting;
 }
