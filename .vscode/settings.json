@@ -10,13 +10,13 @@
         "name": "$(package) Build stm32",
         "color": "#90EE90",
         "singleInstance": true,
-        "command": "cmake --build build --target stm32"
+        "command": "cmake --build build --target stm32 -- -j 6"
       },
       {
         "cwd": "${workspaceFolder}",
         "name": "🔁 Reconfigure",
         "singleInstance": true,
-        "command": "cmake -S \"${workspaceFolder}\" -B \"${workspaceFolder}/build\" -G \"Ninja\" -DCMAKE_TOOLCHAIN_FILE=\"${workspaceFolder}/cmake/toolchains/arm-none-eabi-gcc.cmake\""
+        "command": "cmake --preset make-debug"
       },
       {
         "cwd": "${workspaceFolder}",

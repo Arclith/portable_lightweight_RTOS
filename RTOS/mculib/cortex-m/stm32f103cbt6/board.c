@@ -5,6 +5,7 @@
 
 #include "stm32f1xx_hal.h"
 #include "kernel.h"
+#include "drv_uart.h"
 
 static void SystemClock_Config(void)
 {
@@ -50,9 +51,7 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
 {
     uint32_t reload;
 
-    /* 使用内核配置的滴答频率 CONFIG_TICK_HZ（每秒滴答数）来计算
-       SysTick 的重装载值：每次中断间隔为 SystemCoreClock / CONFIG_TICK_HZ。
-       检查 CONFIG_TICK_HZ 合法性以避免除 0。 */
+    /* 使用内核配置的滴答频率 CONFIG_TICK_HZ */
     if ((uint32_t)CONFIG_TICK_HZ == 0U)
     {
         return HAL_ERROR;
@@ -79,25 +78,28 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
     return HAL_OK;
 }
 
-
+/**
+ * @brief 内核会调用该函数进行板级初始化。
+ */
 void board_init(void)
 {
+    SystemClock_Config();
 
-	SystemClock_Config();
-
-	HAL_Init();
-
-
+    HAL_Init();
+    
+    uart1_init(); 
 }
+
+
 
 
 /* 将内核的 systick_handler 注册到 SysTick 中断处理程序 */
 void SysTick_Handler(void)
 {
-    /* 标记进入中断上下文 */
+
     irq_enter();
 
-    /* 让 HAL 更新其内部 tick（如果使用 HAL） */
+    /* 让 HAL 更新其内部 tick */
 #ifdef HAL_MODULE_ENABLED
     HAL_IncTick();
 #endif
@@ -105,7 +107,6 @@ void SysTick_Handler(void)
     /* 运行内核的 systick 处理逻辑 */
     systick_handler();
 
-    /* 离开中断上下文 */
     irq_leave();
 }
 

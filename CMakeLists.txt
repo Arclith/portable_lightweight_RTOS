@@ -10,7 +10,7 @@ file(MAKE_DIRECTORY ${STM32_OUT_DIR})
 # MCU / 工具链默认选项（可被 toolchain file 或命令行覆盖）
 set(MCU_CPU "cortex-m3")
 
-set(MCU_FLAGS -mcpu=${MCU_CPU} -mthumb -ffunction-sections -fdata-sections -Og -g)
+set(MCU_FLAGS -mcpu=${MCU_CPU} -mthumb -ffunction-sections -fdata-sections -Og -g --specs=nano.specs)
 
 # MCU 设备宏与 HAL 配置宏（确保 HAL/CMSIS 正确启用设备特性）
 add_compile_definitions(STM32F103xB USE_HAL_DRIVER)
@@ -21,9 +21,6 @@ if(NOT ARM_OBJCOPY)
 	find_program(ARM_OBJCOPY objcopy HINTS ENV PATH)
 endif()
 
-# 提示：建议在配置时使用 Ninja 作为生成器，例如：
-#   cmake -G "Ninja" -DCMAKE_TOOLCHAIN_FILE=... ..
-# CMakeLists 中无法强制切换生成器，这里仅作说明。
 
 # -- 源文件收集 ------------------------------------------------------------
 # RTOS 核心源（构建为静态库）

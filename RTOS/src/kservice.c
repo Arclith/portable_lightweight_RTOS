@@ -1,8 +1,11 @@
 #include <string.h>
+#include <stdarg.h>
+#include <stdio.h>
 
 #include "kernel.h"
 
 kernel_state_t kernel_state;
+
 
 /**
  * @brief 初始化就绪队列与等待队列链表头。
@@ -99,4 +102,39 @@ uint32_t get_tick(void)
 bool is_in_interrupt(void)
 {
     return kernel_state.in_interrupt;
+}
+
+
+/**
+ * @brief 内核格式化打印接口。
+ * @param fmt 格式化字符串。
+ * @return 打印字符数。
+ */
+int kprintf(const char *fmt, ...)
+{
+    int ret;
+    va_list args;
+
+    va_start(args, fmt);
+    ret = vprintf(fmt, args);
+    va_end(args);
+
+    return ret;
+}
+
+/**
+ * @brief 断言失败处理函数。
+ * @param file 断言失败的文件名。
+ * @param line 断言失败的行号。
+ * @param expr 断言失败的表达式。
+ */
+void assert_failed(const char *file, uint32_t line, const char *expr)
+{
+    kprintf("ASSERT FAILED: %s, %s, line %lu\r\n", expr, file, (unsigned long)line);
+
+    uint8_t level = interrupt_disable();
+    (void)level;
+
+    while (1) {
+    }
 }

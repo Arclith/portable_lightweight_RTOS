@@ -1,6 +1,9 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
+
+#define DEBUG
+
 /* 最大线程数量 */
 #define CONFIG_MAX_THREADS 16u
 
@@ -15,6 +18,8 @@
 
 /* 定义后启用 CLZ 路径获取最高优先级 */
 //#define CONFIG_READY_BITMAP_USE_CLZ
+
+#define MAIN_THREAD_STACK_SIZE 1024u
 
 #endif /* CONFIG_H */
 

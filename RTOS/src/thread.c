@@ -34,17 +34,10 @@ bool thread_init(thread_t *thread,
                    void *stack_addr,
                    uint32_t stack_size)
 {
-    if (thread == NULL || entry == NULL) {
-        return false;
-    }
-
-    if (priority >= CONFIG_MAX_PRIORITIES) {
-        return false;
-    }
-
-    if (kernel_state.thread_counter >= CONFIG_MAX_THREADS) {
-        return false;
-    }
+    ASSERT(thread != NULL);
+    ASSERT(entry != NULL);
+    ASSERT(priority < CONFIG_MAX_PRIORITIES);
+    ASSERT(kernel_state.thread_counter < CONFIG_MAX_THREADS);
 
     memset(thread, 0, sizeof(*thread));
     thread->tcb.name = name;
@@ -59,6 +52,7 @@ bool thread_init(thread_t *thread,
     thread->tcb.state = THREAD_READY;
 
     list_node_init(&thread->list);
+    list_node_init(&thread->ipc_list);
 
     ready_list_push(&kernel_state.ready_lists[priority], thread, priority);
     ++kernel_state.thread_counter;
@@ -69,7 +63,7 @@ bool thread_init(thread_t *thread,
 void app_thread_init(void)
 {
     static thread_t main_thread;
-    static uint8_t main_stack[256];
+    static uint8_t main_stack[MAIN_THREAD_STACK_SIZE];
 
     thread_init(&main_thread, "main", main, NULL, 1, main_stack, sizeof(main_stack));
 
@@ -83,8 +77,7 @@ void idle(void *arg)
 {
     (void)arg;
     while (1) {
-        /* 进入低功耗模式，等待中断唤醒 */
-        __asm volatile ("wfi");
+
     };
 }
 
@@ -93,11 +86,10 @@ void idle(void *arg)
  * @param ticks 延时 tick 数。
  */
 void thread_delay(uint32_t ticks)
-{   thread_t *current = get_current_thread();
-    if (current == NULL) {
-        return;
-    }
-    
+{
+    thread_t *current = get_current_thread();
+    ASSERT(current != NULL);
+
     uint8_t level;
     level = interrupt_disable();
 

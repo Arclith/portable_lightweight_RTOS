@@ -1,0 +1,21 @@
+CMakeFiles/rtos.dir/RTOS/src/scheduler.c.obj: \
+ D:/STM32_project/rtos_kernel/RTOS/src/scheduler.c \
+ D:/STM32_project/rtos_kernel/RTOS/include/kernel.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/config.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/def.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\lib\gcc\arm-none-eabi\10.3.1\include\stdbool.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\lib\gcc\arm-none-eabi\10.3.1\include\stddef.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\lib\gcc\arm-none-eabi\10.3.1\include\stdint.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\arm-none-eabi\include\stdint.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\arm-none-eabi\include\machine\_default_types.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\arm-none-eabi\include\sys\features.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\arm-none-eabi\include\_newlib_version.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\arm-none-eabi\include\sys\_intsup.h \
+ d:\download\env-windows\tools\gnu_gcc\arm_gcc\mingw\arm-none-eabi\include\sys\_stdint.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/cpuport.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/kservice.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/irq.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/ipc.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/scheduler.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/timer.h \
+ D:/STM32_project/rtos_kernel/RTOS/include/thread.h

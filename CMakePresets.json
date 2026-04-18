@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 19,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "make-debug",
+      "displayName": "Configure (Unix Makefiles, Debug)",
+      "description": "Configure project using Unix Makefiles generator and Debug build type.",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
+        "CMAKE_MAKE_PROGRAM": "C:/Users/xuzihan/AppData/Local/Microsoft/WinGet/Links/make.exe"
+      }
+    },
+    {
+      "name": "make-release",
+      "displayName": "Configure (Unix Makefiles, Release)",
+      "description": "Configure project using Unix Makefiles generator and Release build type.",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
+        "CMAKE_MAKE_PROGRAM": "C:/Users/xuzihan/AppData/Local/Microsoft/WinGet/Links/make.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "make-build",
+      "configurePreset": "make-debug",
+      "description": "Build using the configured Unix Makefiles build tree."
+    }
+  ]
+}

@@ -40,12 +40,50 @@ thread_t *get_current_thread(void);
  */
 uint32_t get_tick(void);
 
-
 /**
  * @brief 判断当前是否处于中断上下文中
  * @return true 处于中断上下文，false 不处于。
  */
 bool is_in_interrupt(void);
+
+/**
+ * @brief kprintf 底层输出函数指针类型（接收已格式化的字符串）。
+ */
+typedef int (*kprintf_output_t)(const char *str);
+
+/**
+ * @brief 注册 kprintf 底层输出函数。
+ * @param func 指向实际输出函数（如串口发送字符串）。
+ */
+void kprintf_register(kprintf_output_t func);
+
+/**
+ * @brief 内核格式化打印接口。
+ * @param fmt 格式化字符串。
+ * @return 打印字符数。
+ */
+int kprintf(const char *fmt, ...);
+
+/**
+ * @brief 断言失败处理函数。
+ * @param file 断言失败的文件名。
+ * @param line 断言失败的行号。
+ */
+void assert_failed(const char *file, uint32_t line, const char *expr);
+
+/**
+ * @brief 断言宏（DEBUG 模式生效）。
+ */
+#ifdef DEBUG
+    #define ASSERT(expr) \
+        do { \
+            if (!(expr)) { \
+                assert_failed(__FILE__, __LINE__, #expr); \
+            } \
+        } while (0)
+#else
+    #define ASSERT(expr)  ((void)0)
+#endif
 
 #ifdef __cplusplus
 }

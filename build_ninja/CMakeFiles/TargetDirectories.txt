@@ -1,5 +1,0 @@
-D:/STM32_project/rtos_kernel/build_ninja/CMakeFiles/rtos.dir
-D:/STM32_project/rtos_kernel/build_ninja/CMakeFiles/stm32.elf.dir
-D:/STM32_project/rtos_kernel/build_ninja/CMakeFiles/print-info.dir
-D:/STM32_project/rtos_kernel/build_ninja/CMakeFiles/edit_cache.dir
-D:/STM32_project/rtos_kernel/build_ninja/CMakeFiles/rebuild_cache.dir
