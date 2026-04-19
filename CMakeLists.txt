@@ -108,20 +108,28 @@ add_custom_command(
 	OUTPUT ${ELF_FILE}
 		# 使用响应文件避免在 Windows 下生成包含分号(;)或重定向符号的批处理命令
 		COMMAND ${CMAKE_C_COMPILER} ${MCU_FLAGS} @${CMAKE_BINARY_DIR}/stm32_objects.rsp $<TARGET_FILE:rtos> -Wl,-T${LINKER_SCRIPT} -Wl,--gc-sections -Wl,-Map=${STM32_OUT_DIR}/stm32.map -o ${ELF_FILE}
-	DEPENDS stm32_objs rtos ${CMAKE_BINARY_DIR}/stm32_objects.rsp
+	# 依赖具体的目标对象列表，这样当对象文件改变时会触发重新链接
+	DEPENDS $<TARGET_OBJECTS:stm32_objs> rtos ${CMAKE_BINARY_DIR}/stm32_objects.rsp
 	WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
 	COMMENT "链接生成 ${ELF_FILE}"
 )
 
-add_custom_target(stm32 ALL DEPENDS ${ELF_FILE})
-
-# 构建后生成 .hex（若找到 objcopy）
+# 如果找到 objcopy，则把生成 hex 的命令也声明为有输出的 custom command，
+# 使得 hex (= OUTPUT) 依赖于 ELF，当 ELF 未改变时不会重新生成 hex。
 if(ARM_OBJCOPY)
-	add_custom_command(TARGET stm32 POST_BUILD
-		COMMAND ${ARM_OBJCOPY} -O ihex ${ELF_FILE} ${STM32_OUT_DIR}/stm32.hex
-		COMMENT "生成 ${STM32_OUT_DIR}/stm32.hex"
+	set(HEX_FILE ${STM32_OUT_DIR}/stm32.hex)
+	add_custom_command(
+		OUTPUT ${HEX_FILE}
+		COMMAND ${ARM_OBJCOPY} -O ihex ${ELF_FILE} ${HEX_FILE}
+		DEPENDS ${ELF_FILE}
+		COMMENT "生成 ${HEX_FILE}"
 	)
+	# stm32 目标同时依赖 ELF 和 HEX，这样：
+	# - 生成 ELF 的规则仅在需要时执行
+	# - 生成 HEX 的规则仅在 ELF 变化时执行
+	add_custom_target(stm32 ALL DEPENDS ${ELF_FILE} ${HEX_FILE})
 else()
+	add_custom_target(stm32 ALL DEPENDS ${ELF_FILE})
 	message(WARNING "未找到 arm-none-eabi-objcopy；不会自动生成 .hex，请手动生成或将 objcopy 加入 PATH。")
 endif()
 

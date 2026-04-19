@@ -114,6 +114,10 @@ void thread_yield(void)
     uint8_t level;
     level = interrupt_disable();
     current->tcb.state = THREAD_READY;
+    /* 移动到同优先级就绪队列末尾 */
+    ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
+    ready_list_push(&kernel_obj.ready_lists[current->tcb.priority], current, current->tcb.priority);
+    
     interrupt_enable(level);
     schedule();
 }

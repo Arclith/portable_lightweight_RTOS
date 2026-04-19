@@ -1,2 +1,0 @@
-D:/download/env-windows/tools/gnu_gcc/arm_gcc/mingw/bin/arm-none-eabi-ar.exe qc librtos.a CMakeFiles/rtos.dir/RTOS/src/ipc.c.obj CMakeFiles/rtos.dir/RTOS/src/irq.c.obj CMakeFiles/rtos.dir/RTOS/src/kservice.c.obj CMakeFiles/rtos.dir/RTOS/src/scheduler.c.obj CMakeFiles/rtos.dir/RTOS/src/thread.c.obj CMakeFiles/rtos.dir/RTOS/src/timer.c.obj
-D:/download/env-windows/tools/gnu_gcc/arm_gcc/mingw/bin/arm-none-eabi-ranlib.exe librtos.a

@@ -23,6 +23,7 @@ void wait_thread_insert(thread_t *thread)
     thread_t *cursor;
 
     /* 如果队列为空，或者是需要永久等待的线程，直接插入到队尾 */
+    if(thread->tcb.wake_tick < get_tick()) thread->tcb.wake_tick = WAIT_FOREVER;
     if (list_is_empty(&kernel_obj.wait_threads_list.head) || thread->tcb.wake_tick == WAIT_FOREVER) {
         list_push_back(&kernel_obj.wait_threads_list.head, &thread->list);
         return;
@@ -55,12 +56,12 @@ void wait_thread_wake(void)
 
         /*遇到未到期的线程直接结束遍历 */
         if (thread->tcb.wake_tick > get_tick()){
+            schedule();
             break;
         }else{
             list_remove(&thread->list);
             thread->tcb.state = THREAD_READY;
             ready_list_push(&kernel_obj.ready_lists[thread->tcb.priority], thread, thread->tcb.priority);
-            schedule();
         }
     }
 }

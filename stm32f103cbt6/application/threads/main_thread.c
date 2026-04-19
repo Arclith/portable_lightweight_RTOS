@@ -71,7 +71,6 @@ void test5_thread2(void *arg)
 {
     (void)arg;
     while (1) {
-        thread_delay(500);
         kprintf("test5: thread2 release sem\r\n");
         sem_release(&test5_sem);
     }
@@ -83,8 +82,8 @@ void test5(void)
     static uint8_t stack1[512], stack2[512];
 
     sem_init(&test5_sem, 0);
-    thread_init(&t1, "test5_t1", test5_thread1, NULL, 5, stack1, sizeof(stack1));
-    thread_init(&t2, "test5_t2", test5_thread2, NULL, 6, stack2, sizeof(stack2));
+    thread_init(&t1, "test5_t1", test5_thread1, NULL, 6, stack1, 512);
+    thread_init(&t2, "test5_t2", test5_thread2, NULL, 5, stack2, 512);
 
     while (1) {
         thread_delay(2000);
@@ -167,9 +166,9 @@ void test6(void)
 
     mutex_init(&test6_mutex);
     /* 优先级：low=3 < mid=5 < high=7 */
-    thread_init(&t_low, "test6_low", test6_thread_low, NULL, 3, stack_low, sizeof(stack_low));
-    thread_init(&t_mid, "test6_mid", test6_thread_mid, NULL, 5, stack_mid, sizeof(stack_mid));
-    thread_init(&t_high, "test6_high", test6_thread_high, NULL, 7, stack_high, sizeof(stack_high));
+    thread_init(&t_low, "test6_low", test6_thread_low, NULL, 3, stack_low, 512);
+    thread_init(&t_mid, "test6_mid", test6_thread_mid, NULL, 5, stack_mid, 512);
+    thread_init(&t_high, "test6_high", test6_thread_high, NULL, 7, stack_high, 512);
 
     while (1) {
         thread_delay(2000);
@@ -208,8 +207,8 @@ void test7(void)
     static uint8_t stack1[512], stack2[512];
 
     mq_init(&test7_mq, test7_pool, sizeof(uint32_t), 10);
-    thread_init(&t1, "test7_t1", test7_thread1, NULL, 5, stack1, sizeof(stack1));
-    thread_init(&t2, "test7_t2", test7_thread2, NULL, 6, stack2, sizeof(stack2));
+    thread_init(&t1, "test7_t1", test7_thread1, NULL, 5, stack1, 512);
+    thread_init(&t2, "test7_t2", test7_thread2, NULL, 6, stack2, 512);
 
     while (1) {
         thread_delay(2000);
@@ -250,8 +249,8 @@ void test8(void)
     static uint8_t stack1[512], stack2[512];
 
     event_init(&test8_event);
-    thread_init(&t1, "test8_t1", test8_thread1, NULL, 5, stack1, sizeof(stack1));
-    thread_init(&t2, "test8_t2", test8_thread2, NULL, 6, stack2, sizeof(stack2));
+    thread_init(&t1, "test8_t1", test8_thread1, NULL, 5, stack1, 512);
+    thread_init(&t2, "test8_t2", test8_thread2, NULL, 6, stack2, 512);
 
     while (1) {
         thread_delay(2000);
@@ -263,7 +262,108 @@ void test8(void)
 void main(void *arg)
 {
     (void)arg;
-    test6();
+    test7();
     while(1) {
+    }
+}
+
+
+/* 最后一个测试用例：使用外部中断（EXTI0）与线程同步，演示临界区嵌套（简易版，无互斥） */
+static sem_t test9_sem;
+static volatile uint32_t test9_shared = 0;
+
+/* 使用文件中已有的 busy_delay 函数（重用，不重复定义） */
+
+/* EXTI0 中断处理程序：进入/离开内核中断并释放信号量 */
+void EXTI0_IRQHandler(void)
+{
+    irq_enter();
+
+#ifdef HAL_MODULE_ENABLED
+    if (__HAL_GPIO_EXTI_GET_IT(GPIO_PIN_0) != RESET) {
+        __HAL_GPIO_EXTI_CLEAR_IT(GPIO_PIN_0);
+    }
+#endif
+
+    sem_release(&test9_sem);
+    kprintf("test9: EXTI0 IRQ released sem\r\n");
+
+    irq_leave();
+}
+
+/* 初始化 PA0 为外部中断（上升沿触发） */
+static void test9_exti_init(void)
+{
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitStruct.Pin = GPIO_PIN_0;
+    GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    HAL_NVIC_SetPriority(EXTI0_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+}
+
+/* 低优先级线程：嵌套临界区（通过关中断实现） */
+void test9_thread_low(void *arg)
+{
+    (void)arg;
+    while (1) {
+        kprintf("test9: low work begin\r\n");
+
+        /* 嵌套禁中断，模拟临界区嵌套 */
+        uint8_t lvl1 = interrupt_disable();
+        kprintf("test9: low in critical lvl1\r\n");
+        uint8_t lvl2 = interrupt_disable();
+        kprintf("test9: low in critical lvl2\r\n");
+
+        /* 恢复一次嵌套级别（仍处于保护） */
+        interrupt_enable(lvl2);
+        kprintf("test9: low left nested level2\r\n");
+
+    /* 此时如果外部中断触发，会唤醒高优先级线程 */
+    busy_delay(50);
+
+        /* 退出最外层临界区 */
+        interrupt_enable(lvl1);
+        kprintf("test9: low left critical lvl1\r\n");
+
+        thread_delay(1000);
+    }
+}
+
+/* 高优先级线程：等待 EXTI0 触发的信号量并在临界区内更新共享变量 */
+void test9_thread_high(void *arg)
+{
+    (void)arg;
+    while (1) {
+        kprintf("test9: high waiting sem\r\n");
+        sem_take(&test9_sem, WAIT_FOREVER);
+        kprintf("test9: high got sem, enter critical\r\n");
+
+        uint8_t lvl = interrupt_disable();
+        test9_shared++;
+        kprintf("test9: high incremented shared=%lu\r\n", test9_shared);
+        interrupt_enable(lvl);
+    }
+}
+
+void test9(void)
+{
+    static thread_t t_low, t_high;
+    static uint8_t stack_low[512], stack_high[512];
+
+    sem_init(&test9_sem, 0);
+    test9_exti_init();
+
+    /* 优先级：low=3, high=7 */
+    thread_init(&t_low, "test9_low", test9_thread_low, NULL, 3, stack_low, 512);
+    thread_init(&t_high, "test9_high", test9_thread_high, NULL, 7, stack_high, 512);
+
+    while (1) {
+        thread_delay(2000);
     }
 }

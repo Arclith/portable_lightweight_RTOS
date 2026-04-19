@@ -157,7 +157,7 @@ void schedule(void)
     thread_stack_overflow_check(current);
 
 
-    /*如果当前线程的优先级高于或等于就绪链表中最高优先级线程的优先级，则返回*/
+    /*如果当前线程处于运行态且优先级高于或等于就绪链表中最高优先级线程的优先级，则返回*/
     if ( current->tcb.state == THREAD_RUNNING && prio <= (int)current->tcb.priority) {
         interrupt_enable(level);
         return;
@@ -167,7 +167,7 @@ void schedule(void)
     thread = ready_list_top(&kernel_obj.ready_lists[prio]);
     thread->tcb.state = THREAD_RUNNING;
 
-    /*将当前线程加入就绪链表*/
+    /*如果当前优先级处于运行态则移到同优先级链表的末尾*/
     if (current->tcb.state == THREAD_RUNNING) {
         current->tcb.state = THREAD_READY;
         ready_list_pop(&kernel_obj.ready_lists[current->tcb.priority], current->tcb.priority);
